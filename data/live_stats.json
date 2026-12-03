@@ -1,65 +1,68 @@
 {
-  "updated_at": "2026-12-03 07:25 UTC",
+  "updated_at": "2026-12-03 08:12 UTC",
   "sources": [
     "Hugging Face Daily Papers (100 篇热门论文)",
     "公开论文 GitHub README (54 个仓库)",
-    "arXiv 最新提交 (140 篇: cs.RO / cs.CL / cs.CV / cs.AI)"
+    "arXiv 八大赛道最新提交 (280 篇)"
   ],
   "headline": {
+    "bbi_score": 83.9,
     "hf_papers_sampled": 100,
     "readmes_sampled": 54,
-    "arxiv_sampled": 140,
-    "bench_ratio": 53.0,
-    "agent_ratio": 38.0,
-    "framework_ratio": 32.0,
-    "coming_soon_ratio": 33.3,
-    "star_begging_ratio": 7.4,
+    "arxiv_sampled": 280,
+    "total_sampled": 434,
+    "bench_ratio": 52.0,
+    "agent_ratio": 36.0,
+    "framework_ratio": 31.0,
+    "colon_ratio": 69.0,
+    "coming_soon_ratio": 29.6,
+    "star_begging_ratio": 5.6,
     "four_pack_ratio": 50.0,
-    "wechat_group_ratio": 3.7
+    "wechat_group_ratio": 5.6
   },
   "buzzwords": [
     {
       "label": "Bench / Benchmark",
-      "count": 53,
-      "ratio": 53.0
+      "count": 52,
+      "ratio": 52.0
     },
     {
       "label": "Agent / Agentic",
-      "count": 38,
-      "ratio": 38.0
+      "count": 36,
+      "ratio": 36.0
     },
     {
       "label": "Framework",
-      "count": 32,
-      "ratio": 32.0
+      "count": 31,
+      "ratio": 31.0
     },
     {
       "label": "Open-Source / Open",
-      "count": 25,
-      "ratio": 25.0
+      "count": 26,
+      "ratio": 26.0
     },
     {
       "label": "World Model",
-      "count": 21,
-      "ratio": 21.0
+      "count": 23,
+      "ratio": 23.0
     },
     {
       "label": "General / Generalist",
+      "count": 16,
+      "ratio": 16.0
+    },
+    {
+      "label": "VLA / Embodied",
       "count": 15,
       "ratio": 15.0
     },
     {
-      "label": "Reasoning",
-      "count": 13,
-      "ratio": 13.0
-    },
-    {
-      "label": "VLA / Embodied",
-      "count": 13,
-      "ratio": 13.0
-    },
-    {
       "label": "SOTA",
+      "count": 14,
+      "ratio": 14.0
+    },
+    {
+      "label": "Reasoning",
       "count": 13,
       "ratio": 13.0
     },
@@ -69,9 +72,9 @@
       "ratio": 11.0
     },
     {
-      "label": "End-to-End",
-      "count": 8,
-      "ratio": 8.0
+      "label": "Unified",
+      "count": 7,
+      "ratio": 7.0
     },
     {
       "label": "Scaling",
@@ -82,13 +85,13 @@
   "title_formulas": [
     {
       "label": "X: Subtitle (冒号起名法)",
-      "count": 68,
-      "ratio": 68.0
+      "count": 69,
+      "ratio": 69.0
     },
     {
       "label": "...Agent / ...Loop (智能体闭环法)",
-      "count": 9,
-      "ratio": 9.0
+      "count": 8,
+      "ratio": 8.0
     },
     {
       "label": "...Bench (大 Bench 命名法)",
@@ -97,8 +100,8 @@
     },
     {
       "label": "Unified / Omni / Uni... (大一统命名法)",
-      "count": 3,
-      "ratio": 3.0
+      "count": 4,
+      "ratio": 4.0
     },
     {
       "label": "Scaling ... (大力出奇迹法)",
@@ -118,18 +121,14 @@
     },
     {
       "emoji": "🚀",
-      "score": 7
-    },
-    {
-      "emoji": "⭐",
-      "score": 6
+      "score": 8
     },
     {
       "emoji": "🤗",
       "score": 6
     },
     {
-      "emoji": "📊",
+      "emoji": "⭐",
       "score": 5
     },
     {
@@ -137,11 +136,23 @@
       "score": 5
     },
     {
-      "emoji": "📝",
-      "score": 3
+      "emoji": "📦",
+      "score": 4
+    },
+    {
+      "emoji": "✨",
+      "score": 4
+    },
+    {
+      "emoji": "📊",
+      "score": 4
     },
     {
       "emoji": "🔥",
+      "score": 3
+    },
+    {
+      "emoji": "📝",
       "score": 3
     },
     {
@@ -149,15 +160,7 @@
       "score": 3
     },
     {
-      "emoji": "✨",
-      "score": 3
-    },
-    {
-      "emoji": "📦",
-      "score": 3
-    },
-    {
-      "emoji": "🛠️",
+      "emoji": "🤖",
       "score": 2
     }
   ],
@@ -169,42 +172,88 @@
     "CARLA traversal dataset and training code",
     "Inference code and XX checkpoint (Hugging Face)",
     "Sample blocks worlds and the demo",
-    "Code-world editing and canvas rendering",
-    "Release dataset",
-    "Release code"
+    "Code-world editing and canvas rendering"
   ],
   "arxiv_tracks": [
     {
-      "category": "cs.RO",
-      "name": "具身智能 / 机器人 (cs.RO)",
-      "sampled": 35,
-      "bench_ratio": 17.1,
-      "framework_ratio": 48.6,
-      "outperform_ratio": 5.7
-    },
-    {
-      "category": "cs.CL",
-      "name": "大模型 / Agent (cs.CL)",
-      "sampled": 35,
-      "bench_ratio": 20.0,
-      "framework_ratio": 37.1,
-      "outperform_ratio": 5.7
-    },
-    {
       "category": "cs.CV",
-      "name": "计算机视觉 / AIGC (cs.CV)",
+      "name": "🎨 视觉 / 世界模型 (cs.CV)",
       "sampled": 35,
       "bench_ratio": 34.3,
       "framework_ratio": 40.0,
-      "outperform_ratio": 14.3
+      "colon_ratio": 65.7,
+      "outperform_ratio": 14.3,
+      "track_bbi": 91.0
     },
     {
-      "category": "cs.AI",
-      "name": "通用 AI / 推理 (cs.AI)",
+      "category": "cs.SE",
+      "name": "💻 代码智能体 (cs.SE)",
       "sampled": 35,
       "bench_ratio": 28.6,
-      "framework_ratio": 31.4,
-      "outperform_ratio": 8.6
+      "framework_ratio": 34.3,
+      "colon_ratio": 34.3,
+      "outperform_ratio": 14.3,
+      "track_bbi": 68.6
+    },
+    {
+      "category": "cs.RO",
+      "name": "🤖 具身 / 机器人 (cs.RO)",
+      "sampled": 35,
+      "bench_ratio": 17.1,
+      "framework_ratio": 48.6,
+      "colon_ratio": 45.7,
+      "outperform_ratio": 5.7,
+      "track_bbi": 66.1
+    },
+    {
+      "category": "cs.CR",
+      "name": "🛡️ 安全 / 越狱攻防 (cs.CR)",
+      "sampled": 35,
+      "bench_ratio": 22.9,
+      "framework_ratio": 22.9,
+      "colon_ratio": 48.6,
+      "outperform_ratio": 14.3,
+      "track_bbi": 63.7
+    },
+    {
+      "category": "eess.AS",
+      "name": "🎧 语音 / 全模态 (eess.AS)",
+      "sampled": 35,
+      "bench_ratio": 17.1,
+      "framework_ratio": 40.0,
+      "colon_ratio": 37.1,
+      "outperform_ratio": 14.3,
+      "track_bbi": 62.7
+    },
+    {
+      "category": "cs.CL",
+      "name": "🧠 大模型 / Agent (cs.CL)",
+      "sampled": 35,
+      "bench_ratio": 20.0,
+      "framework_ratio": 37.1,
+      "colon_ratio": 34.3,
+      "outperform_ratio": 5.7,
+      "track_bbi": 57.3
+    },
+    {
+      "category": "q-bio.BM",
+      "name": "🧬 AI4Science / 生信 (q-bio)",
+      "sampled": 35,
+      "bench_ratio": 14.3,
+      "framework_ratio": 25.7,
+      "colon_ratio": 31.4,
+      "outperform_ratio": 11.4,
+      "track_bbi": 48.0
+    },
+    {
+      "category": "cs.LG",
+      "name": "🔥 强化学习 / 炼丹 (cs.LG)",
+      "sampled": 35,
+      "bench_ratio": 14.3,
+      "framework_ratio": 25.7,
+      "colon_ratio": 34.3,
+      "outperform_ratio": 5.7,
+      "track_bbi": 45.9
     }
   ]
 }

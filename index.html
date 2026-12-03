@@ -3,33 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BigBenchGen — 大 Bench 时代的万能公式</title>
-  <meta name="description" content="大 Bench 时代的万能公式 · 套公式就是快啊：🤖 📦 📊 🔄 🚀 🙏 📄🌐💻🤗 —— 点开词槽直接换梗，一键生成顶会宣发八股文与 Reviewer #2 红笔透视图。" />
-  <meta property="og:title" content="BigBenchGen — 大 Bench 时代的万能公式" />
-  <meta property="og:description" content="套公式就是快啊：🤖 📦 📊 🔄 🚀 🙏 📄🌐💻🤗 · 30 秒群发 38 个学术群的工业级宣发流水线" />
+  <title>BigBenchGen — 大 Bench 时代的万能公式 & BBI 指数</title>
+  <meta name="description" content="大 Bench 时代的万能公式 · 套公式就是快啊：8 大科研赛道、24 套奇葩顶会预设、8 大流派 Emoji 暗号、Reviewer #2 红笔盖章，内置实时大 Bench 指数 (BBI) 与带二维码的 2x 海报导图。" />
+  <meta property="og:title" content="BigBenchGen — 大 Bench 时代的万能公式 & BBI 指数" />
+  <meta property="og:description" content="套公式就是快啊：🤖 📦 📊 🔄 🚀 🙏 📄🌐💻🤗 · 实时 BBI 大 Bench 指数与一键生成顶会宣发海报" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=3.2" />
 </head>
 <body>
-  <!-- Top arXiv Live Ticker Bar -->
+  <!-- Top BBI Stock-Ticker Header -->
   <div class="ticker-bar">
     <div class="shell ticker-inner">
       <div class="ticker-left">
-        <span class="arxiv-stamp">arXiv:2612.BENCHv1 [cs.HYPE]</span>
-        <span class="ticker-live-dot"></span>
+        <a href="#bbi-section" class="bbi-top-pill">
+          <span>📈 BBI</span>
+          <strong id="top-bbi-val">85.1</strong>
+          <span class="bbi-up">▲ STRONG HYPE</span>
+        </a>
         <span class="ticker-summary" id="ticker-summary">
-          实测 100 篇 HF 热文：含 Bench <strong>53%</strong> · 仓库挂 Coming Soon <strong>33.3%</strong> · 四件套标配 <strong>50%</strong> · 冒号起名 <strong>68%</strong>
+          大 Bench 指数实时行情：$BENCH <strong>52%</strong> · $SOON <strong>31.5%</strong> · $COLON <strong>69%</strong> · $4PACK <strong>50%</strong>
         </span>
       </div>
       <div class="ticker-right">
-        <button type="button" id="btn-toggle-report" class="ticker-btn" aria-expanded="false">
-          📊 <span data-i18n="toggle_report">展开实锤表</span> ▾
-        </button>
+        <a href="#bbi-section" class="ticker-btn">
+          📊 <span data-i18n="jump_bbi">BBI 大盘</span> ↓
+        </a>
         <button type="button" id="btn-sync-hf" class="ticker-btn">
-          🔄 <span data-i18n="sync_hf">同步今日 HF</span>
+          🔄 <span data-i18n="sync_hf">实时重算 BBI</span>
         </button>
         <button type="button" id="btn-lang" class="ticker-btn">
           <span id="lang-label">EN</span>
@@ -39,30 +42,10 @@
         </a>
       </div>
     </div>
-
-    <!-- Collapsible LaTeX Empirical Table Drawer -->
-    <div id="obs-drawer" class="empirical-drawer hidden">
-      <div class="shell empirical-grid">
-        <div class="emp-block">
-          <div class="emp-caption" data-i18n="buzz_title">Table 1. 高频黑话覆盖率 (HF Daily Papers, n=100)</div>
-          <div id="buzz-bars" class="emp-bars"></div>
-        </div>
-        <div class="emp-block">
-          <div class="emp-caption" data-i18n="emoji_title">Table 2. 真实论文 README 高频 Emoji 与待办画饼原句</div>
-          <div id="emoji-cloud" class="emp-emojis"></div>
-          <ul id="todo-samples" class="emp-todos"></ul>
-        </div>
-        <div class="emp-block">
-          <div class="emp-caption" data-i18n="arxiv_title">Table 3. arXiv 各赛道含 Bench 率横向对比 (n=140)</div>
-          <div id="arxiv-tracks" class="emp-arxiv"></div>
-          <div class="emp-cli" id="source-note"></div>
-        </div>
-      </div>
-    </div>
   </div>
 
   <main class="shell page-main">
-    <!-- Hero Header: Instant clarity + One-click presets -->
+    <!-- Hero Header -->
     <header class="hero-header">
       <div class="hero-copy">
         <h1 class="hero-title">
@@ -75,7 +58,7 @@
 
       <div class="hero-cta-group">
         <button type="button" id="btn-random" class="brutal-btn brutal-btn-yellow">
-          🎲 <span data-i18n="random_btn">摇一篇顶会</span>
+          🎲 <span data-i18n="random_btn">摇一篇顶会</span> <span class="count-pill" id="preset-counter">1/24</span>
         </button>
         <button type="button" id="btn-meta-self" class="brutal-btn brutal-btn-white">
           🤡 <span data-i18n="meta_btn">套娃宣发本网站</span>
@@ -83,23 +66,25 @@
       </div>
     </header>
 
-    <!-- Preset Capsule Strip -->
-    <nav class="capsule-strip" aria-label="Preset Papers">
-      <div class="capsule-scroll" id="preset-chips"></div>
+    <!-- 24-Preset Capsule Strip (Wrapped cleanly, zero edge clipping!) -->
+    <nav class="capsule-strip" aria-label="24 Top-Conference Presets">
+      <div class="capsule-wrap" id="preset-chips"></div>
+      <button type="button" id="btn-toggle-presets" class="preset-more-btn">
+        <span id="preset-more-label">展开全部 24 套配方 ▾</span>
+      </button>
     </nav>
 
-    <!-- Core Two-Column Stage: Left = Interactive Card (Hero!), Right = Alchemy Desk -->
+    <!-- Core Two-Column Stage -->
     <section class="stage-grid">
       <!-- LEFT: Live Interactive Social Card -->
       <div class="card-column">
-        <!-- Platform Tabs + Reviewer #2 Toggle -->
         <div class="stage-topbar">
           <div class="platform-tabs" id="platform-selector" role="tablist">
             <button type="button" class="plat-tab active" data-platform="x">𝕏 推文</button>
             <button type="button" class="plat-tab" data-platform="wechat">💬 微信群</button>
             <button type="button" class="plat-tab" data-platform="xhs">📕 小红书</button>
             <button type="button" class="plat-tab" data-platform="moments">⭕ 朋友圈</button>
-            <button type="button" class="plat-tab plat-tab-cipher" data-platform="emoji">🔐 🤖📦📊🔄🚀🙏</button>
+            <button type="button" class="plat-tab plat-tab-cipher" data-platform="emoji">🔐 Emoji 暗号流派</button>
           </div>
 
           <button type="button" id="btn-xray" class="xray-pill" aria-pressed="false">
@@ -108,49 +93,53 @@
           </button>
         </div>
 
-        <!-- Hint Bar -->
-        <div class="slot-tip-bar">
+        <!-- 8-Style Emoji Cipher Pack Selector (visible when Emoji Cipher mode is active!) -->
+        <div id="cipher-pack-bar" class="cipher-pack-bar hidden">
+          <div class="cipher-pack-head">
+            <span data-i18n="cipher_select_label">🔐 选择学术摩尔斯电码流派（共 8 套）：</span>
+            <button type="button" id="btn-roll-cipher" class="mini-roll-btn">🎲 <span data-i18n="roll_cipher">换套暗号</span></button>
+          </div>
+          <div id="cipher-pack-chips" class="cipher-pack-chips"></div>
+        </div>
+
+        <div class="slot-tip-bar" id="slot-tip-bar">
           <span id="slot-tip" data-i18n="slot_tip">💡 点击正文任意【高亮词槽】可直接改字或单独摇梗；底部四件套链接也能点开验货</span>
         </div>
 
-        <!-- The Live Social Card -->
+        <!-- Live Social Card -->
         <div id="preview-stage" class="preview-stage"></div>
 
-        <!-- Easter Egg Inspector Output (when clicking Paper / Page / GitHub / HF inside card) -->
+        <!-- Easter Egg Repo Inspector -->
         <div id="easter-inspector" class="easter-inspector hidden"></div>
       </div>
 
       <!-- RIGHT: Tactile Alchemy Console -->
       <aside class="console-column">
-        <!-- Export Dock right at top -->
         <div class="console-box export-dock">
           <button type="button" id="btn-export-png" class="brutal-btn brutal-btn-blue w-full">
-            📸 <span data-i18n="btn_png">导出 2x 高清梗图 (PNG)</span>
+            📸 <span data-i18n="btn_png">导出带二维码高清海报 (PNG)</span>
           </button>
           <div class="export-subrow">
             <button type="button" id="btn-copy" class="brutal-btn brutal-btn-ink">
               📋 <span data-i18n="btn_copy">复制全文</span>
             </button>
             <button type="button" id="btn-copy-cipher" class="brutal-btn brutal-btn-white">
-              🔐 <span data-i18n="copy_cipher">复制纯 Emoji 暗号</span>
+              🔐 <span data-i18n="copy_cipher">复制当前暗号</span>
             </button>
           </div>
         </div>
 
-        <!-- Controls Box -->
         <div class="console-box">
           <div class="box-head">
-            <span class="box-title" data-i18n="ctrl_title">炼丹炉配方旋钮</span>
+            <span class="box-title" data-i18n="ctrl_title">炼丹炉配方旋钮（8 大赛道）</span>
             <button type="button" id="btn-reset" class="link-reset" data-i18n="reset">重置配方</button>
           </div>
 
-          <!-- Track Skin -->
           <div class="ctrl-section">
-            <div class="ctrl-label" data-i18n="label_track">赛道配方</div>
+            <div class="ctrl-label" data-i18n="label_track">学科赛道配方</div>
             <div class="track-grid" id="track-selector"></div>
           </div>
 
-          <!-- Hype Segmented Dial -->
           <div class="ctrl-section">
             <div class="ctrl-label-row">
               <span class="ctrl-label" data-i18n="label_hype">含饼量档位</span>
@@ -164,14 +153,13 @@
             </div>
           </div>
 
-          <!-- Open-Source Honesty Cards -->
           <div class="ctrl-section">
             <div class="ctrl-label" data-i18n="label_oss">开源诚意度</div>
             <div class="oss-stack" id="oss-selector"></div>
           </div>
         </div>
 
-        <!-- Thermal Lab Receipt: Live Hype Telemetry -->
+        <!-- Thermal Lab Receipt -->
         <div class="receipt-card" aria-label="Hype Telemetry Receipt">
           <div class="receipt-header">
             <span data-i18n="receipt_title">🧾 宣发含饼量实时体检单</span>
@@ -181,7 +169,7 @@
           <div class="receipt-verdict" id="receipt-verdict"></div>
         </div>
 
-        <!-- Real Paper Quick Fill & AI Prompt -->
+        <!-- Real Paper Drawer -->
         <details class="console-box real-paper-drawer">
           <summary>
             <span>✍️ <span data-i18n="abs_summary">真有论文要发？粘贴摘要一键套公式</span></span>
@@ -195,6 +183,94 @@
           </div>
         </details>
       </aside>
+    </section>
+
+    <!-- ==================== MAIN-PAGE BIG BENCH INDEX (BBI) BOARD ==================== -->
+    <section id="bbi-section" class="bbi-board" aria-label="Big Bench Index Live Observatory">
+      <div class="bbi-board-header">
+        <div>
+          <div class="bbi-eyebrow">BIG BENCH INDEX · 全球学术通胀实时观测大盘</div>
+          <h2 class="bbi-title">
+            📈 <span data-i18n="bbi_h2">大 Bench 指数（简称 BBI）</span>
+          </h2>
+          <p class="bbi-formula" id="bbi-meta-line">
+            加权合成公式：<code>BBI = 0.35×$BENCH(造榜率) + 0.25×$SOON(画饼率) + 0.20×$COLON(冒号起名) + 0.20×$4PACK(四件套)</code>
+          </p>
+        </div>
+        <div class="bbi-header-actions">
+          <span class="bbi-sample-pill" id="bbi-sync-time">⏳ 正在同步今日 HF 实时数据...</span>
+          <span class="bbi-sample-pill" id="bbi-sample-pill">采样样本 n = 434</span>
+          <button type="button" id="btn-sync-hf-2" class="brutal-btn brutal-btn-yellow brutal-btn-sm">
+            🔄 <span data-i18n="sync_hf_board">立即重算今日 BBI</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Hero Strip: Composite Score + 4 Constituents -->
+      <div class="bbi-hero-grid">
+        <div class="bbi-score-card">
+          <div class="bbi-score-top">
+            <span data-i18n="bbi_composite_label">BBI 综合泡沫指数</span>
+            <span class="bbi-regime-tag" id="bbi-regime-tag">🔥 红温通胀区</span>
+          </div>
+          <div class="bbi-big-num-row">
+            <span class="bbi-big-num" id="bbi-score-main">85.1</span>
+            <span class="bbi-max">/ 100</span>
+          </div>
+          <div class="bbi-meter-track">
+            <div class="bbi-meter-fill" id="bbi-meter-fill" style="width: 85.1%"></div>
+          </div>
+          <div class="bbi-meter-zones">
+            <span data-i18n="z_1">0 冷静期</span>
+            <span data-i18n="z_2">50 灌水期</span>
+            <span data-i18n="z_3">75 大Bench时代</span>
+            <span data-i18n="z_4">100 全员AGI</span>
+          </div>
+        </div>
+
+        <div class="bbi-constituents">
+          <div class="bbi-ticker-card">
+            <div class="ticker-symbol">$BENCH</div>
+            <div class="ticker-val" id="bbi-c-bench">52.0%</div>
+            <div class="ticker-desc" data-i18n="c_bench_desc">HF 热文造榜覆盖率</div>
+          </div>
+          <div class="bbi-ticker-card">
+            <div class="ticker-symbol">$SOON</div>
+            <div class="ticker-val warn" id="bbi-c-soon">31.5%</div>
+            <div class="ticker-desc" data-i18n="c_soon_desc">README 量子开源画饼率</div>
+          </div>
+          <div class="bbi-ticker-card">
+            <div class="ticker-symbol">$COLON</div>
+            <div class="ticker-val" id="bbi-c-colon">69.0%</div>
+            <div class="ticker-desc" data-i18n="c_colon_desc">“XX: Subtitle” 冒号起名率</div>
+          </div>
+          <div class="bbi-ticker-card">
+            <div class="ticker-symbol">$4PACK</div>
+            <div class="ticker-val" id="bbi-c-pack">50.0%</div>
+            <div class="ticker-desc" data-i18n="c_pack_desc">Paper/主页/GitHub/HF 标配率</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Deep Breakdown -->
+      <div class="bbi-detail-grid">
+        <div class="bbi-panel">
+          <div class="bbi-panel-title" data-i18n="buzz_title">🔥 高频黑话涨停榜（HF Daily Papers）</div>
+          <div id="buzz-bars" class="emp-bars"></div>
+        </div>
+
+        <div class="bbi-panel">
+          <div class="bbi-panel-title" data-i18n="arxiv_title">📡 八大学科赛道 BBI 分指排行（arXiv 实测）</div>
+          <div id="arxiv-tracks" class="emp-arxiv"></div>
+        </div>
+
+        <div class="bbi-panel">
+          <div class="bbi-panel-title" data-i18n="emoji_title">🚧 开源 README 高频 Emoji 与真实待办画饼池</div>
+          <div id="emoji-cloud" class="emp-emojis"></div>
+          <ul id="todo-samples" class="emp-todos"></ul>
+          <div class="emp-cli" id="source-note"></div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -211,10 +287,10 @@
     <div class="pop-chips" id="pop-chips"></div>
   </div>
 
-  <!-- Minimal Confident Footer -->
+  <!-- Footer -->
   <footer class="shell site-footer">
     <div>
-      <strong>BigBenchGen</strong> · <code>🤖 📦 📊 🔄 🚀 🙏 📄 🌐 💻 🤗</code> · <span data-i18n="footer_tagline">权重和真机部署方案近期 release</span>
+      <strong>BigBenchGen</strong> · <code>BBI 实时观测 & 顶会宣发流水线</code> · <span data-i18n="footer_tagline">权重和真机部署方案近期 release</span>
     </div>
     <div class="footer-links">
       <span><code class="cli-pill">python3 scripts/mine_corpus.py</code></span>
@@ -225,6 +301,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=3.2"></script>
 </body>
 </html>

@@ -282,12 +282,16 @@ def mine() -> dict[str, Any]:
         if len(sample_todos) >= 12:
             break
 
-    print("[3/3] Sampling recent arXiv tracks (cs.RO / cs.CL / cs.CV / cs.AI)...")
+    print("[3/3] Sampling recent arXiv across 8 tracks...")
     track_defs = [
-        ("cs.RO", "具身智能 / 机器人 (cs.RO)"),
-        ("cs.CL", "大模型 / Agent (cs.CL)"),
-        ("cs.CV", "计算机视觉 / AIGC (cs.CV)"),
-        ("cs.AI", "通用 AI / 推理 (cs.AI)"),
+        ("cs.RO", "🤖 具身 / 机器人 (cs.RO)"),
+        ("cs.CL", "🧠 大模型 / Agent (cs.CL)"),
+        ("cs.CV", "🎨 视觉 / 世界模型 (cs.CV)"),
+        ("cs.LG", "🔥 强化学习 / 炼丹 (cs.LG)"),
+        ("cs.SE", "💻 代码智能体 (cs.SE)"),
+        ("cs.CR", "🛡️ 安全 / 越狱攻防 (cs.CR)"),
+        ("eess.AS", "🎧 语音 / 全模态 (eess.AS)"),
+        ("q-bio.BM", "🧬 AI4Science / 生信 (q-bio)"),
     ]
     arxiv_tracks: list[dict[str, Any]] = []
     total_arxiv = 0
@@ -301,46 +305,79 @@ def mine() -> dict[str, Any]:
             papers = []
         n = max(len(papers), 1)
         texts = [f"{p['title']} {p['summary']}" for p in papers]
+        titles = [p["title"] for p in papers]
         bench_c = sum(1 for t in texts if re.search(r"\b(?:bench|benchmark)\b", t, re.I))
         unified_c = sum(1 for t in texts if re.search(r"\b(?:unified|framework|general)\b", t, re.I))
         sota_c = sum(1 for t in texts if re.search(r"\b(?:sota|state[- ]of[- ]the[- ]art|outperform)\b", t, re.I))
+        colon_c = sum(1 for t in titles if re.search(r"^[A-Za-z0-9\-_+]+(?:\s+[A-Za-z0-9\-_+]+)?\s*:", t))
+        b_ratio = round(bench_c / n * 100, 1)
+        f_ratio = round(unified_c / n * 100, 1)
+        c_ratio = round(colon_c / n * 100, 1)
+        s_ratio = round(sota_c / n * 100, 1)
+        # Track sub-BBI score (0-100 scale)
+        sub_bbi = round(min(99.0, b_ratio * 0.9 + f_ratio * 0.55 + c_ratio * 0.45 + s_ratio * 0.6), 1)
         return {
             "category": cat,
             "name": name,
             "sampled": len(papers),
-            "bench_ratio": round(bench_c / n * 100, 1),
-            "framework_ratio": round(unified_c / n * 100, 1),
-            "outperform_ratio": round(sota_c / n * 100, 1),
+            "bench_ratio": b_ratio,
+            "framework_ratio": f_ratio,
+            "colon_ratio": c_ratio,
+            "outperform_ratio": s_ratio,
+            "track_bbi": sub_bbi,
         }
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-        for res in pool.map(_mine_cat, track_defs):
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        import time
+        for cat_item in track_defs:
+            res = _mine_cat(cat_item)
             arxiv_tracks.append(res)
             total_arxiv += res["sampled"]
+            time.sleep(0.7)
+    arxiv_tracks.sort(key=lambda x: x["track_bbi"], reverse=True)
     print(f"      Sampled {total_arxiv} arXiv papers across {len(arxiv_tracks)} tracks.")
 
-    # Compute key headline metrics
+    # Compute key headline metrics & Big Bench Index (BBI)
     bench_stat = next((b for b in buzz_counts if b["label"].startswith("Bench")), {"ratio": 0, "count": 0})
     agent_stat = next((b for b in buzz_counts if b["label"].startswith("Agent")), {"ratio": 0, "count": 0})
     framework_stat = next((b for b in buzz_counts if b["label"] == "Framework"), {"ratio": 0, "count": 0})
+    colon_stat = next((t for t in title_formula_stats if "Subtitle" in t["label"]), {"ratio": 0})
+
+    coming_soon_ratio = round(coming_soon_repos / total_readmes * 100, 1)
+    four_pack_ratio = round(badge_4pack_repos / total_readmes * 100, 1)
+    colon_ratio = colon_stat["ratio"]
+    bench_ratio = bench_stat["ratio"]
+
+    # Official BBI Formula (0 - 100 composite hype saturation index):
+    # Normalized weighted composite of Bench Saturation, Coming Soon Rate, Colon Naming, and 4-Pack Footer
+    raw_bbi = (
+        min(bench_ratio / 60.0, 1.15) * 35.0
+        + min(coming_soon_ratio / 40.0, 1.15) * 25.0
+        + min(colon_ratio / 75.0, 1.10) * 20.0
+        + min(four_pack_ratio / 60.0, 1.10) * 20.0
+    )
+    bbi_score = round(min(99.9, max(10.0, raw_bbi)), 1)
 
     payload = {
         "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "sources": [
             f"Hugging Face Daily Papers ({len(hf_papers)} 篇热门论文)",
             f"公开论文 GitHub README ({len(readme_texts)} 个仓库)",
-            f"arXiv 最新提交 ({total_arxiv} 篇: cs.RO / cs.CL / cs.CV / cs.AI)",
+            f"arXiv 八大赛道最新提交 ({total_arxiv} 篇)",
         ],
         "headline": {
+            "bbi_score": bbi_score,
             "hf_papers_sampled": len(hf_papers),
             "readmes_sampled": len(readme_texts),
             "arxiv_sampled": total_arxiv,
-            "bench_ratio": bench_stat["ratio"],
+            "total_sampled": len(hf_papers) + len(readme_texts) + total_arxiv,
+            "bench_ratio": bench_ratio,
             "agent_ratio": agent_stat["ratio"],
             "framework_ratio": framework_stat["ratio"],
-            "coming_soon_ratio": round(coming_soon_repos / total_readmes * 100, 1),
+            "colon_ratio": colon_ratio,
+            "coming_soon_ratio": coming_soon_ratio,
             "star_begging_ratio": round(star_begging_repos / total_readmes * 100, 1),
-            "four_pack_ratio": round(badge_4pack_repos / total_readmes * 100, 1),
+            "four_pack_ratio": four_pack_ratio,
             "wechat_group_ratio": round(wechat_group_repos / total_readmes * 100, 1),
         },
         "buzzwords": buzz_counts[:12],

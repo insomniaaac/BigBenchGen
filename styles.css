@@ -1,4 +1,4 @@
-/* BigBenchGen v2 — arXiv Preprint × Fluorescent Marker × Reviewer #2 Ink */
+/* BigBenchGen v3.1 — Crisp Zero-Clip Layout, BBI Main Board & 8-Cipher Studio */
 
 :root {
   --paper: #f3f4f6;
@@ -23,7 +23,12 @@
   box-sizing: border-box;
 }
 
-html, body {
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
   margin: 0;
   padding: 0;
   background-color: var(--paper);
@@ -33,6 +38,7 @@ html, body {
   font-family: var(--font-sans);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 .hidden {
@@ -47,10 +53,10 @@ html, body {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 22px;
+  padding: 0 24px;
 }
 
-/* ==================== 1. Top arXiv Live Ticker ==================== */
+/* ==================== 1. Top BBI Stock-Ticker Header ==================== */
 .ticker-bar {
   position: sticky;
   top: 0;
@@ -65,37 +71,43 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 40px;
-  padding-top: 5px;
-  padding-bottom: 5px;
+  min-height: 42px;
+  padding-top: 6px;
+  padding-bottom: 6px;
   font-size: 12.5px;
 }
 
 .ticker-left {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   min-width: 0;
-  overflow: hidden;
+  flex: 1;
 }
 
-.arxiv-stamp {
+.bbi-top-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 800;
   background: var(--yellow);
   color: var(--ink);
-  padding: 2px 7px;
-  border-radius: 3px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  text-decoration: none;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.ticker-live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #4ade80;
-  flex-shrink: 0;
+.bbi-top-pill strong {
+  font-size: 13px;
+}
+
+.bbi-up {
+  color: #be123c;
+  font-weight: 800;
 }
 
 .ticker-summary {
@@ -103,6 +115,7 @@ html, body {
   overflow: hidden;
   text-overflow: ellipsis;
   color: #cbd5e1;
+  min-width: 0;
 }
 
 .ticker-summary strong {
@@ -122,10 +135,10 @@ html, body {
   color: #f1f5f9;
   border: 1px solid #32394a;
   border-radius: 4px;
-  padding: 3px 9px;
+  padding: 4px 10px;
   font-family: inherit;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
@@ -146,158 +159,36 @@ html, body {
   font-weight: 800;
 }
 
-.ticker-star:hover {
-  background: #fff04d;
-  border-color: #fff04d;
-}
-
-/* Collapsible LaTeX Empirical Table Drawer */
-.empirical-drawer {
-  background: #ffffff;
-  color: var(--ink);
-  border-top: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
-  padding: 16px 0;
-  box-shadow: 0 12px 30px rgba(13, 15, 20, 0.16);
-}
-
-.empirical-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 1.1fr 1fr;
-  gap: 22px;
-}
-
-.emp-caption {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  padding-bottom: 6px;
-  margin-bottom: 10px;
-  border-bottom: 2px solid var(--ink);
-}
-
-.emp-bars {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.emp-bar-row {
-  display: grid;
-  grid-template-columns: 128px 1fr 44px;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-}
-
-.emp-bar-track {
-  height: 9px;
-  background: #e5e7eb;
-  border: 1px solid var(--ink);
-}
-
-.emp-bar-fill {
-  height: 100%;
-  background: var(--blue);
-}
-
-.emp-bar-pct {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 700;
-  text-align: right;
-}
-
-.emp-emojis {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-bottom: 10px;
-}
-
-.emp-emoji-chip {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  background: var(--paper);
-  border: 1px solid var(--ink);
-  padding: 2px 7px;
-}
-
-.emp-todos {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.emp-todos li {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  background: #fffbeb;
-  border-left: 3px solid var(--ink);
-  padding: 3px 8px;
-}
-
-.emp-arxiv {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.emp-arxiv-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  padding: 5px 8px;
-  background: var(--paper);
-  border: 1px solid #cbd5e1;
-}
-
-.emp-arxiv-row strong {
-  font-family: var(--font-mono);
-  color: var(--blue);
-}
-
-.emp-cli {
-  margin-top: 8px;
-  font-size: 11.5px;
-  color: var(--ink-soft);
-}
-
-.emp-cli code {
-  font-family: var(--font-mono);
-  background: var(--yellow-soft);
-  padding: 1px 5px;
-  border: 1px solid var(--ink);
-}
-
-/* ==================== 2. Hero Header & Capsules ==================== */
+/* ==================== 2. Hero Header & Zero-Clip Preset Bar ==================== */
 .page-main {
-  padding-top: 18px;
-  padding-bottom: 32px;
+  padding-top: 20px;
+  padding-bottom: 40px;
 }
 
 .hero-header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.hero-copy {
+  min-width: 0;
+  flex: 1 1 520px;
 }
 
 .hero-title {
   margin: 0;
-  font-size: clamp(28px, 3.3vw, 42px);
+  font-size: clamp(28px, 3.2vw, 40px);
   font-weight: 900;
-  letter-spacing: -0.035em;
-  line-height: 1.12;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 .hl-yellow {
-  background: linear-gradient(transparent 48%, var(--yellow) 48% 92%, transparent 92%);
+  background: linear-gradient(transparent 46%, var(--yellow) 46% 92%, transparent 92%);
   color: var(--ink);
   padding: 0 4px;
 }
@@ -312,11 +203,20 @@ html, body {
 .hero-cta-group {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   flex-shrink: 0;
 }
 
-/* Tactile Brutalist Print Buttons */
+.count-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--ink);
+  color: var(--yellow);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
 .brutal-btn {
   display: inline-flex;
   align-items: center;
@@ -344,6 +244,11 @@ html, body {
   box-shadow: 1px 1px 0 var(--ink);
 }
 
+.brutal-btn-sm {
+  font-size: 12.5px;
+  padding: 7px 12px;
+}
+
 .brutal-btn-yellow {
   background: var(--yellow);
   color: var(--ink);
@@ -352,8 +257,8 @@ html, body {
 .brutal-btn-blue {
   background: var(--blue);
   color: #ffffff;
-  font-size: 15px;
-  padding: 12px 18px;
+  font-size: 14.5px;
+  padding: 11px 16px;
 }
 
 .brutal-btn-blue:hover {
@@ -370,18 +275,21 @@ html, body {
   color: var(--ink);
 }
 
-/* Capsule Preset Strip */
+/* Wrapped Zero-Clip Preset Strip */
 .capsule-strip {
-  margin-bottom: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 18px;
 }
 
-.capsule-scroll {
+.capsule-wrap {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  scrollbar-width: thin;
+  flex: 1;
+  min-width: 0;
 }
 
 .preset-chip {
@@ -406,25 +314,48 @@ html, body {
 
 .preset-chip.active {
   background: var(--yellow);
-  box-shadow: 2px 2px 0 var(--ink);
+  font-weight: 900;
+}
+
+.preset-more-btn {
+  background: var(--ink);
+  color: var(--yellow);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 2px 2px 0 rgba(13, 15, 20, 0.25);
+}
+
+.preset-more-btn:hover {
+  background: #1e2433;
 }
 
 /* ==================== 3. Main Two-Column Stage ==================== */
 .stage-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.48fr) 390px;
-  gap: 22px;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 24px;
   align-items: start;
 }
 
-/* Stage Topbar: Platform Tabs + Reviewer #2 Button */
+.card-column {
+  min-width: 0;
+  padding-right: 8px; /* room for 7px hard offset card shadow so it never clips */
+}
+
 .stage-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .platform-tabs {
@@ -438,12 +369,12 @@ html, body {
   color: var(--ink);
   border: 2px solid var(--ink);
   border-radius: 8px;
-  padding: 7px 12px;
+  padding: 6px 12px;
   font-family: inherit;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
-  transition: background-color 0.12s ease, transform 0.08s ease;
+  white-space: nowrap;
 }
 
 .plat-tab:hover {
@@ -456,13 +387,70 @@ html, body {
   box-shadow: 2px 2px 0 var(--yellow);
 }
 
-.plat-tab-cipher {
-  letter-spacing: 0.5px;
-}
-
 .plat-tab-cipher.active {
   background: var(--ink);
   color: var(--yellow);
+}
+
+/* 8-Style Emoji Cipher Pack Selector */
+.cipher-pack-bar {
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.cipher-pack-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.mini-roll-btn {
+  background: var(--ink);
+  color: var(--yellow);
+  border: none;
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cipher-pack-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cipher-chip {
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cipher-chip:hover {
+  background: var(--yellow-soft);
+}
+
+.cipher-chip.active {
+  background: var(--yellow);
+  font-weight: 900;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 /* Reviewer #2 Toggle Pill */
@@ -474,13 +462,13 @@ html, body {
   color: var(--redpen);
   border: 2px solid var(--redpen);
   border-radius: 999px;
-  padding: 7px 14px;
+  padding: 6px 14px;
   font-family: inherit;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 3px 3px 0 rgba(225, 29, 72, 0.25);
-  transition: all 0.12s ease;
+  box-shadow: 3px 3px 0 rgba(225, 29, 72, 0.22);
+  white-space: nowrap;
 }
 
 .xray-pill:hover {
@@ -492,6 +480,7 @@ html, body {
   height: 9px;
   border-radius: 50%;
   background: var(--redpen);
+  flex-shrink: 0;
 }
 
 .xray-pill.active {
@@ -510,9 +499,6 @@ html, body {
   font-weight: 600;
   color: var(--ink-soft);
   margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
 
 /* ==================== 4. Interactive Cloze Slots & Stamps ==================== */
@@ -523,11 +509,11 @@ html, body {
   padding: 1px 5px;
   margin: 0 1px;
   font-weight: 700;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   transition: background-color 0.12s ease, color 0.12s ease;
-  position: relative;
 }
 
-/* Slot inside dark cards (X / WeChat) */
 .slot-dark {
   background: rgba(255, 230, 0, 0.16);
   color: #ffe600;
@@ -539,7 +525,6 @@ html, body {
   color: #000000;
 }
 
-/* Slot inside light cards (Xiaohongshu / Moments) */
 .slot-light {
   background: var(--yellow-soft);
   color: #0d0f14;
@@ -550,18 +535,18 @@ html, body {
   background: var(--yellow);
 }
 
-/* Reviewer #2 Rubber Stamp */
+/* Reviewer #2 Stamp — Safely positioned so it never collides with card headlines */
 .reviewer-stamp {
   position: absolute;
-  top: 16px;
-  right: 18px;
+  top: 14px;
+  right: 16px;
   z-index: 10;
   border: 3px double var(--redpen);
   color: var(--redpen);
-  background: rgba(255, 241, 242, 0.94);
+  background: rgba(255, 241, 242, 0.96);
   padding: 4px 10px;
   border-radius: 4px;
-  transform: rotate(-7deg);
+  transform: rotate(-6deg);
   font-family: var(--font-mono);
   font-weight: 800;
   font-size: 11px;
@@ -572,12 +557,21 @@ html, body {
   animation: stampSlam 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 
-@keyframes stampSlam {
-  from { opacity: 0; transform: scale(1.45) rotate(-14deg); }
-  to { opacity: 1; transform: scale(1) rotate(-7deg); }
+.has-stamp .mock-x-head,
+.has-stamp .mock-xhs-cover,
+.has-stamp .moments-name {
+  padding-right: 175px;
 }
 
-/* Red-Pen Margin Critique */
+.has-stamp .mock-wechat .reviewer-stamp {
+  top: 52px;
+}
+
+@keyframes stampSlam {
+  from { opacity: 0; transform: scale(1.45) rotate(-14deg); }
+  to { opacity: 1; transform: scale(1) rotate(-6deg); }
+}
+
 .xray-note {
   margin: 6px 0 8px;
   padding: 6px 10px;
@@ -600,12 +594,11 @@ html, body {
   margin-right: 5px;
 }
 
-/* Interactive 4-Pack Footer Links inside Cards */
 .four-pack-interactive {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .pack-link {
@@ -617,7 +610,6 @@ html, body {
   color: inherit;
   cursor: pointer;
   font-weight: 600;
-  transition: background-color 0.12s ease;
 }
 
 .pack-link:hover {
@@ -625,8 +617,22 @@ html, body {
   text-decoration: underline;
 }
 
+.meta-direct-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13.5px;
+  word-break: break-all;
+}
+
+.meta-direct-links a {
+  color: inherit;
+  text-decoration: underline;
+  font-weight: 700;
+}
+
 .easter-inspector {
-  margin-top: 10px;
+  margin-top: 12px;
   background: var(--yellow-soft);
   border: 2px solid var(--ink);
   border-radius: 8px;
@@ -647,6 +653,7 @@ html, body {
   font-weight: 900;
   cursor: pointer;
   font-size: 14px;
+  flex-shrink: 0;
 }
 
 /* ==================== 5. Social Platform Cards ==================== */
@@ -654,7 +661,6 @@ html, body {
   width: 100%;
 }
 
-/* Card 1: X Dark Mode (Dramatic pop on light paper!) */
 .mock-x {
   position: relative;
   background: #000000;
@@ -691,6 +697,7 @@ html, body {
   gap: 6px;
   font-size: 15px;
   font-weight: 800;
+  min-width: 0;
 }
 
 .x-verified {
@@ -703,6 +710,7 @@ html, body {
   color: #fff;
   font-size: 10px;
   font-weight: 900;
+  flex-shrink: 0;
 }
 
 .mock-x-handle {
@@ -714,7 +722,7 @@ html, body {
 .mock-x-body {
   font-size: 15.5px;
   line-height: 1.68;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .mock-block {
@@ -725,8 +733,8 @@ html, body {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid #24292e;
-  color: #1d9bf0;
-  font-size: 14.5px;
+  color: #38bdf8;
+  font-size: 14px;
 }
 
 .mock-x-footer {
@@ -735,6 +743,8 @@ html, body {
   border-top: 1px solid #24292e;
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   color: #71767b;
   font-size: 13px;
 }
@@ -747,7 +757,6 @@ html, body {
   opacity: 0.55;
 }
 
-/* Card 2: WeChat Academic Group */
 .mock-wechat {
   position: relative;
   background: #181818;
@@ -798,6 +807,7 @@ html, body {
   padding: 15px 17px;
   font-size: 15px;
   line-height: 1.66;
+  overflow-wrap: anywhere;
 }
 
 .mock-wechat-reply {
@@ -816,7 +826,6 @@ html, body {
   border-radius: 8px;
 }
 
-/* Card 3: Xiaohongshu RedNote */
 .mock-xhs {
   position: relative;
   background: #ffffff;
@@ -848,15 +857,16 @@ html, body {
 
 .mock-xhs-headline {
   margin: 0;
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 900;
-  line-height: 1.32;
+  line-height: 1.35;
 }
 
 .mock-xhs-body {
   padding: 18px 24px 14px;
   font-size: 15px;
   line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .mock-xhs-tags {
@@ -871,12 +881,13 @@ html, body {
   border-top: 1.5px solid #e5e7eb;
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   font-size: 13px;
   font-weight: 700;
   color: #52525b;
 }
 
-/* Card 4: WeChat Moments */
 .mock-moments {
   position: relative;
   background: #ffffff;
@@ -920,6 +931,7 @@ html, body {
 .moments-content {
   font-size: 15px;
   line-height: 1.66;
+  overflow-wrap: anywhere;
 }
 
 .moments-linkcard {
@@ -976,7 +988,6 @@ html, body {
   color: #3b5998;
 }
 
-/* Card 5: Signature Swiss Poster Emoji Cipher */
 .mock-emoji {
   position: relative;
   background: var(--ink);
@@ -987,11 +998,28 @@ html, body {
   box-shadow: 7px 7px 0 var(--yellow);
 }
 
+.emoji-pack-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  background: rgba(255, 230, 0, 0.16);
+  color: var(--yellow);
+  border: 1px solid rgba(255, 230, 0, 0.45);
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
 .emoji-header {
   text-align: center;
   padding-bottom: 16px;
   margin-bottom: 18px;
   border-bottom: 1px dashed #334155;
+}
+
+.has-stamp .emoji-header {
+  padding-top: 22px;
 }
 
 .emoji-header h3 {
@@ -1023,7 +1051,7 @@ html, body {
 
 .emoji-decode-row {
   display: grid;
-  grid-template-columns: 64px 1fr;
+  grid-template-columns: 82px minmax(0, 1fr);
   gap: 12px;
   align-items: center;
   background: #171b26;
@@ -1034,7 +1062,7 @@ html, body {
 }
 
 .emoji-decode-icon {
-  font-size: 24px;
+  font-size: 20px;
   text-align: center;
 }
 
@@ -1059,11 +1087,10 @@ html, body {
 
 /* ==================== 6. Right Tactile Alchemy Console ==================== */
 .console-column {
-  position: sticky;
-  top: 56px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  padding-right: 4px;
 }
 
 .console-box {
@@ -1102,7 +1129,7 @@ html, body {
 }
 
 .box-title {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -1118,7 +1145,7 @@ html, body {
 }
 
 .ctrl-section {
-  margin-bottom: 14px;
+  margin-bottom: 13px;
 }
 
 .ctrl-section:last-child {
@@ -1151,7 +1178,7 @@ html, body {
 
 .track-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
 
@@ -1162,11 +1189,13 @@ html, body {
   border-radius: 7px;
   padding: 8px 9px;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.1s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .seg-btn:hover {
@@ -1197,6 +1226,7 @@ html, body {
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .hype-btn:last-child {
@@ -1218,12 +1248,13 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   background: var(--paper);
   border: 1.5px solid var(--ink);
   border-radius: 7px;
-  padding: 8px 11px;
+  padding: 8px 10px;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   text-align: left;
@@ -1243,9 +1274,9 @@ html, body {
 .receipt-card {
   background: #fffef7;
   border: 2px solid var(--ink);
-  padding: 14px 16px 18px;
+  border-radius: 8px;
+  padding: 14px 16px 16px;
   font-family: var(--font-mono);
-  position: relative;
   box-shadow: 4px 4px 0 var(--ink);
 }
 
@@ -1276,10 +1307,6 @@ html, body {
   gap: 8px;
 }
 
-.receipt-row strong {
-  color: var(--ink);
-}
-
 .receipt-row strong.warn {
   color: var(--redpen);
 }
@@ -1293,14 +1320,13 @@ html, body {
   color: var(--blue);
 }
 
-/* Real Paper Abstract Drawer */
 .real-paper-drawer summary {
   list-style: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
 }
 
@@ -1326,13 +1352,353 @@ html, body {
   resize: vertical;
 }
 
-.brutal-textarea:focus {
-  outline: none;
+/* ==================== 7. MAIN-PAGE BIG BENCH INDEX (BBI) BOARD ==================== */
+.bbi-board {
+  margin-top: 36px;
+  margin-right: 8px;
   background: #ffffff;
-  border-color: var(--blue);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: 7px 7px 0 var(--ink);
 }
 
-/* ==================== 7. Floating Inline Slot Popover ==================== */
+.bbi-board-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.bbi-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+
+.bbi-title {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.bbi-formula {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.bbi-formula code {
+  font-family: var(--font-mono);
+  background: var(--paper);
+  padding: 2px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  display: inline-block;
+  word-break: break-word;
+}
+
+.bbi-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bbi-sample-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* BBI Hero Strip */
+.bbi-hero-grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.bbi-score-card {
+  background: var(--ink);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.bbi-score-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.bbi-regime-tag {
+  background: var(--redpen);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.bbi-big-num-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+
+.bbi-big-num {
+  font-family: var(--font-mono);
+  font-size: 50px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--yellow);
+}
+
+.bbi-max {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: #94a3b8;
+}
+
+.bbi-meter-track {
+  height: 10px;
+  background: #272e3f;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bbi-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4ade80 0%, #ffe600 55%, #e11d48 100%);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.bbi-meter-zones {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.bbi-constituents {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bbi-ticker-card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.ticker-symbol {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 1px 6px;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+
+.ticker-val {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 800;
+  margin: 8px 0 4px;
+  color: var(--ink);
+}
+
+.ticker-val.warn {
+  color: var(--redpen);
+}
+
+.ticker-desc {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+
+/* BBI 3-Column Detail Breakdown */
+.bbi-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.bbi-panel {
+  background: #fafafa;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 14px 15px;
+  min-width: 0;
+}
+
+.bbi-panel-title {
+  font-size: 13px;
+  font-weight: 900;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.emp-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.emp-bar-row {
+  display: grid;
+  grid-template-columns: 142px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.emp-bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.emp-bar-track {
+  height: 9px;
+  background: #e5e7eb;
+  border: 1px solid var(--ink);
+}
+
+.emp-bar-fill {
+  height: 100%;
+  background: var(--blue);
+}
+
+.emp-bar-pct {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.emp-arxiv {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.emp-arxiv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 9px;
+  background: #ffffff;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  min-width: 0;
+}
+
+.emp-arxiv-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.track-bbi-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--yellow-soft);
+  border: 1px solid var(--ink);
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.emp-emojis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.emp-emoji-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #ffffff;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+
+.emp-todos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.emp-todos li {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: #fffbeb;
+  border-left: 3px solid var(--ink);
+  padding: 4px 8px;
+  overflow-wrap: anywhere;
+}
+
+.emp-cli {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.emp-cli code {
+  font-family: var(--font-mono);
+  background: var(--yellow-soft);
+  padding: 1px 5px;
+  border: 1px solid var(--ink);
+}
+
+/* ==================== 8. Popover, Footer & Toast ==================== */
 .slot-popover {
   position: fixed;
   z-index: 90;
@@ -1399,16 +1765,11 @@ html, body {
   margin-bottom: 8px;
 }
 
-.pop-input:focus {
-  outline: none;
-  border-color: var(--blue);
-}
-
 .pop-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  max-height: 118px;
+  max-height: 122px;
   overflow-y: auto;
 }
 
@@ -1428,7 +1789,6 @@ html, body {
   background: var(--yellow);
 }
 
-/* ==================== 8. Footer & Toast ==================== */
 .site-footer {
   padding-top: 8px;
   padding-bottom: 34px;
@@ -1444,6 +1804,7 @@ html, body {
 .footer-links {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 14px;
 }
 
@@ -1467,13 +1828,14 @@ html, body {
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%) translateY(18px);
+  max-width: calc(100vw - 32px);
   background: var(--ink);
   color: var(--yellow);
   border: 2px solid var(--yellow);
   box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
   padding: 10px 18px;
   border-radius: 8px;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 800;
   opacity: 0;
   pointer-events: none;
@@ -1487,22 +1849,33 @@ html, body {
 }
 
 /* Responsive */
-@media (max-width: 980px) {
+@media (max-width: 1060px) {
   .stage-grid {
     grid-template-columns: 1fr;
   }
-  .console-column {
-    position: static;
+  .bbi-hero-grid {
+    grid-template-columns: 1fr;
   }
-  .hero-header {
-    flex-direction: column;
-    align-items: flex-start;
+  .bbi-constituents {
+    grid-template-columns: repeat(2, 1fr);
   }
-  .empirical-grid {
+  .bbi-detail-grid {
     grid-template-columns: 1fr;
   }
   .ticker-summary {
     display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .shell {
+    padding: 0 14px;
+  }
+  .bbi-constituents {
+    grid-template-columns: 1fr 1fr;
+  }
+  .capsule-strip {
+    flex-direction: column;
   }
 }
 
