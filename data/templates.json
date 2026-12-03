@@ -1,0 +1,653 @@
+{
+  "version": "1.0.0",
+  "meta": {
+    "name": "BigBenchGen",
+    "subtitle_zh": "大 Bench 时代科研宣发八股文生成器",
+    "subtitle_en": "The Universal Research Paper Hype & Bench-Era Copy Generator",
+    "repo_url": "https://github.com/insomniaaac/BigBenchGen"
+  },
+  "tracks": {
+    "embodied": {
+      "id": "embodied",
+      "icon": "🤖",
+      "label_zh": "具身智能 / VLA",
+      "label_en": "Embodied AI / VLA",
+      "model_type_zh": "VLA / WAM / Robot Agent",
+      "model_type_en": "VLA / World-Action / Robot Agent",
+      "domain_zh": "长程 / 灵巧 / 开放世界操作",
+      "domain_en": "long-horizon, dexterous, open-world manipulation",
+      "dataset_sources_zh": "【人类视频】、【遥操作】和【仿真】",
+      "dataset_sources_en": "human videos, teleoperation, and simulation",
+      "dataset_scale_zh": "10 万小时 / 500 万条轨迹",
+      "dataset_scale_en": "100K hours / 5M trajectories",
+      "bench_scope_zh": "8 类本体、120 项真机任务",
+      "bench_scope_en": "8 robot embodiments and 120 real-world tasks",
+      "bench_dims_zh": "泛化、鲁棒性、失败恢复",
+      "bench_dims_en": "generalization, robustness, and failure recovery",
+      "loop_model_zh": "感知、预测、动作",
+      "loop_model_en": "perception, prediction, and action",
+      "loop_flow_zh": "【发现失败】→【主动求助】→【从接管中学习】",
+      "loop_flow_en": "[Detect Failure] → [Ask for Help] → [Learn from Human Takeover]",
+      "sim_metric_zh": "主流仿真 Benchmark（SimplerEnv / LIBERO）",
+      "sim_metric_en": "major simulation benchmarks (SimplerEnv / LIBERO)",
+      "real_metric_zh": "真机零样本任务成功率",
+      "real_metric_en": "zero-shot real-robot success rate",
+      "vision_zh": "通用具身智能",
+      "vision_en": "general-purpose Embodied AGI",
+      "defaults": {
+        "name": "OmniGrasp",
+        "org": "某高校 & 某大厂具身实验室",
+        "org_en": "TopLab & EmbodiedAI Corp",
+        "can_do": "在固定工位把积木叠起来",
+        "can_do_en": "stack blocks on a fixed laboratory table",
+        "cant_do": "把桌子换个灯光和背景再做一遍",
+        "cant_do_en": "do the exact same thing after someone moves the desk lamp",
+        "module": "时空动作闭环模块",
+        "module_en": "Spatio-Temporal Action Loop module",
+        "metric_from": "42.3%",
+        "metric_to": "86.7%",
+        "surprise_obj": "一个没见过的毛绒玩偶",
+        "surprise_obj_en": "an unseen plush toy",
+        "handle": "@GenAI_is_real",
+        "display_name": "Paper Cat + VLA @ ICRA"
+      }
+    },
+    "llm": {
+      "id": "llm",
+      "icon": "🧠",
+      "label_zh": "大模型 / Agent",
+      "label_en": "LLM / Agent",
+      "model_type_zh": "LLM / Reasoning Agent / Multi-Agent",
+      "model_type_en": "LLM / Reasoning Agent / Multi-Agent System",
+      "domain_zh": "长程自主规划与多工具协同",
+      "domain_en": "long-horizon autonomous planning and multi-tool collaboration",
+      "dataset_sources_zh": "【合成思维链】、【真实环境轨迹】和【专家代码库】",
+      "dataset_sources_en": "synthetic CoT traces, real environment trajectories, and curated codebases",
+      "dataset_scale_zh": "200 万条验证轨迹 / 50B 推理 Token",
+      "dataset_scale_en": "2M verified trajectories / 50B reasoning tokens",
+      "bench_scope_zh": "12 类真实工作流、300 项多步任务",
+      "bench_scope_en": "12 real-world workflows and 300 multi-step tasks",
+      "bench_dims_zh": "长程规划、抗幻觉、自我纠错",
+      "bench_dims_en": "long-horizon planning, hallucination resistance, and self-correction",
+      "loop_model_zh": "规划、工具调用、反思",
+      "loop_model_en": "planning, tool-use, and reflection",
+      "loop_flow_zh": "【定位报错】→【自主反思】→【在线强化自进化】",
+      "loop_flow_en": "[Catch Error] → [Self-Reflect] → [Online RL Self-Evolution]",
+      "sim_metric_zh": "SWE-bench / GAIA / AIME 等权威榜单",
+      "sim_metric_en": "SWE-bench, GAIA, and AIME leaderboards",
+      "real_metric_zh": "复杂端到端任务通过率",
+      "real_metric_en": "end-to-end complex task pass rate",
+      "vision_zh": "通用自主智能体（Agentic AGI）",
+      "vision_en": "general autonomous Agentic AGI",
+      "defaults": {
+        "name": "DeepLoop-R1",
+        "org": "某 AI 实验室",
+        "org_en": "Frontier Agent Lab",
+        "can_do": "在 Benchmark 上刷出高分",
+        "can_do_en": "ace static multiple-choice benchmarks",
+        "cant_do": "在真实多步骤环境里稳定干完一件活",
+        "cant_do_en": "finish one real multi-step task without entering an infinite retry loop",
+        "module": "Test-time 自反思路由模块",
+        "module_en": "Test-Time Self-Reflection Router",
+        "metric_from": "51.2%",
+        "metric_to": "84.9%",
+        "surprise_obj": "一个全新未见过的遗留企业 API",
+        "surprise_obj_en": "an undocumented legacy enterprise API",
+        "handle": "@AgentScalingLaw",
+        "display_name": "Agent Dog + RL @ NeurIPS"
+      }
+    },
+    "vision": {
+      "id": "vision",
+      "icon": "🎨",
+      "label_zh": "视觉 / AIGC / 世界模型",
+      "label_en": "Vision / World Model",
+      "model_type_zh": "DiT / Video World Model / MLLM",
+      "model_type_en": "DiT / Video World Model / 4D Generator",
+      "domain_zh": "物理一致、时空可控的开放世界生成",
+      "domain_en": "physically consistent, spatio-temporally controllable world generation",
+      "dataset_sources_zh": "【互联网高清视频】、【3D 引擎渲染】和【多视角真拍】",
+      "dataset_sources_en": "web-scale HD videos, 3D engine renders, and multi-view captures",
+      "dataset_scale_zh": "5000 万段物理交互视频片段",
+      "dataset_scale_en": "50M physics-rich video clips",
+      "bench_scope_zh": "6 大物理定律、180 组长时序测试集",
+      "bench_scope_en": "6 physical laws and 180 long-horizon test suites",
+      "bench_dims_zh": "物理一致性、视角连贯性、指令遵循",
+      "bench_dims_en": "physical consistency, camera coherence, and instruction following",
+      "loop_model_zh": "几何理解、物理推演、像素渲染",
+      "loop_model_en": "geometry understanding, physics rollout, and pixel rendering",
+      "loop_flow_zh": "【检测物理穿模】→【隐空间重绘】→【自监督物理对齐】",
+      "loop_flow_en": "[Detect Physics Artifact] → [Latent Reflow] → [Self-Supervised Physics Alignment]",
+      "sim_metric_zh": "VBench / WorldSim-Bench",
+      "sim_metric_en": "VBench & WorldSim-Bench",
+      "real_metric_zh": "人类盲测胜率（Win Rate）",
+      "real_metric_en": "human preference win rate",
+      "vision_zh": "通用物理世界模拟器",
+      "vision_en": "a universal physical world simulator",
+      "defaults": {
+        "name": "OmniWorld-4D",
+        "org": "某视觉计算实验室",
+        "org_en": "Visual Intelligence Lab",
+        "can_do": "生成 5 秒高颜值慢动作画面",
+        "can_do_en": "generate a pretty 5-second slow-motion clip",
+        "cant_do": "把杯子推倒后让水按物理规律洒出来",
+        "cant_do_en": "knock over a mug without the coffee teleporting into another dimension",
+        "module": "物理先验跨步注意力模块",
+        "module_en": "Physics-Prior Cross-Step Attention",
+        "metric_from": "58.0%",
+        "metric_to": "89.4%",
+        "surprise_obj": "一组完全没训练过的流体折射场景",
+        "surprise_obj_en": "an unseen fluid refraction scene",
+        "handle": "@WorldModelHype",
+        "display_name": "Diffusion Cat @ CVPR"
+      }
+    },
+    "general": {
+      "id": "general",
+      "icon": "🧪",
+      "label_zh": "通用顶会 / 万物皆可 Bench",
+      "label_en": "General / Everything-Bench",
+      "model_type_zh": "Foundation Model / Unified Architecture",
+      "model_type_en": "Foundation Model / Unified Architecture",
+      "domain_zh": "多任务统一建模与高效泛化",
+      "domain_en": "unified multi-task modeling and efficient generalization",
+      "dataset_sources_zh": "【公开基准重洗】、【大模型合成】和【领域精标数据】",
+      "dataset_sources_en": "curated public benchmarks, LLM-synthesized pairs, and domain annotations",
+      "dataset_scale_zh": "100 万条多模态对齐样本",
+      "dataset_scale_en": "1M multi-domain aligned samples",
+      "bench_scope_zh": "10 个经典子任务、2000 道高难测试题",
+      "bench_scope_en": "10 classic subtasks and 2,000 challenging test cases",
+      "bench_dims_zh": "跨分布泛化、零样本迁移、计算效率",
+      "bench_dims_en": "OOD generalization, zero-shot transfer, and compute efficiency",
+      "loop_model_zh": "表征提取、对齐优化、自适应推理",
+      "loop_model_en": "representation, alignment, and adaptive inference",
+      "loop_flow_zh": "【识别困难样本】→【动态分配算力】→【反馈蒸馏更新】",
+      "loop_flow_en": "[Identify Hard Samples] → [Dynamic Compute Routing] → [Feedback Distillation]",
+      "sim_metric_zh": "12 个主流公开 Benchmark",
+      "sim_metric_en": "12 mainstream public benchmarks",
+      "real_metric_zh": "分布外（OOD）泛化准确率",
+      "real_metric_en": "out-of-distribution generalization accuracy",
+      "vision_zh": "下一代通用基础模型",
+      "vision_en": "next-generation general foundation models",
+      "defaults": {
+        "name": "UniPlug-Bench",
+        "org": "某顶级高校实验室",
+        "org_en": "Unified AI Research",
+        "can_do": "在干净训练集上表现优异",
+        "can_do_en": "shine on clean in-distribution test splits",
+        "cant_do": "换个分布外测试集还不掉点",
+        "cant_do_en": "survive a tiny distribution shift without collapsing",
+        "module": "即插即用轻量对齐模块（仅增 0.1M 参数）",
+        "module_en": "Plug-and-Play Alignment Module (+0.1M params only)",
+        "metric_from": "74.1%",
+        "metric_to": "79.8%",
+        "surprise_obj": "一个完全跨领域的极端长尾样本",
+        "surprise_obj_en": "an extreme cross-domain long-tail sample",
+        "handle": "@SOTA_Every_Day",
+        "display_name": "Benchmark Enjoyer @ ICLR"
+      }
+    }
+  },
+  "openSourceOptions": {
+    "honest": {
+      "id": "honest",
+      "label_zh": "😇 真开源（代码权重全放）",
+      "label_en": "😇 Truly Open (Code + Weights Live)",
+      "zh": "论文、主页、训练与推理代码、全部模型权重和复现文档均已完整开源！欢迎直接复现、交流、提 Issue 拍砖。如果对你有帮助，欢迎点个 GitHub Star 和 HF Upvote，感谢支持 🙏",
+      "en": "Paper, project page, full training/inference code, and pretrained weights are ALL live right now! Feel free to reproduce, fork, or open issues. If you find this useful, a GitHub Star & HF Upvote would mean a lot 🙏",
+      "xray_zh": "良心作者，真·菩萨下凡，居然不是空仓库！赶紧 Star 供起来！",
+      "xray_en": "Actual saint in academia. Everything actually runs out of the box—smash that Star immediately."
+    },
+    "quantum": {
+      "id": "quantum",
+      "label_zh": "⏳ 量子开源（近期 release）",
+      "label_en": "⏳ Quantum Open (Coming Soon™)",
+      "zh": "论文、主页、代码都放下面了。权重和真机部署方案近期 release，欢迎复现、交流、拍砖！觉得有意思的话，辛苦大家点个 GitHub Star 和 HF Upvote，感谢支持 🙏",
+      "en": "Paper, project page, and repo are linked below. Pretrained weights and deployment scripts are coming soon (stay tuned!). If you find it interesting, please drop a GitHub Star & HF Upvote 🙏",
+      "xray_zh": "「近期 release」= 等审稿出结果 / 等清理完祖传屎山 / 等一作毕业以后（也可能永远停在 README 的 [ ] 待办里）",
+      "xray_en": "\"Coming soon\" = after camera-ready, after graduation, or permanently frozen as `- [ ] Release checkpoints`."
+    },
+    "vaporware": {
+      "id": "vaporware",
+      "label_zh": "🚧 赛博画饼（仅开源 README）",
+      "label_en": "🚧 Vaporware (README-Only Open Source)",
+      "zh": "论文和精美项目主页已上线！出于社区负责任 AI 与工程重构考量，目前仓库先开源了 README.md 与 TODO 清单（Star 破 1000 解锁推理代码，破 5000 考虑开源部分权重），感谢支持 🙏",
+      "en": "Paper & shiny project page are live! For responsible AI and code cleanup, we've open-sourced README.md and a roadmap checklist first (inference code unlocks at 1k Stars!). Thanks for your support 🙏",
+      "xray_zh": "点开 GitHub 仓库一看：只有 LICENSE、README.md 和一个空的 assets/ 文件夹，连 requirements.txt 都没有。",
+      "xray_en": "Repo contents: `README.md`, `LICENSE`, and `teaser.gif`. Zero lines of `.py` code."
+    }
+  },
+  "xrayDictionary": {
+    "intro": {
+      "zh": "潜台词：DDL 刚交完 / 挂上 arXiv 第一时间群发 38 个学术交流群抢占心智。",
+      "en": "Subtext: Just hit arXiv—blasting this to 38 group chats and X before anyone else claims the acronym."
+    },
+    "problem": {
+      "zh": "精准暴击同行（也顺便暴击自己上个月那篇）：换个工位、换盏台灯模型就寄。",
+      "en": "Translation: Overfitted to one lab desk; change the lighting by 10% and it collapses."
+    },
+    "bottleneck": {
+      "zh": "经典三板斧归因：不管真问题是什么，先拆成「数据 + 评测 + 闭环」显得体系极其完整。",
+      "en": "The Holy Trinity of AI framing: blame Data, Eval, and Loop so you can pitch 3 new artifacts."
+    },
+    "dataset": {
+      "zh": "数据不够 = 把网上开源数据集打包拼一起改个名字；「清晰 Scaling 趋势」= 跑了 3 个点刚好连成一条斜向上的线。",
+      "en": "Merged 4 existing datasets under a new name; 'clear scaling trend' = 3 plotted points vaguely going up."
+    },
+    "bench": {
+      "zh": "经典 xkcd #927：在别人 Bench 上打不过，于是自己造一个稳拿第一的 Bench，顺便「重新定义成功」。",
+      "en": "Classic xkcd #927: couldn't beat existing benchmarks cleanly, so we invented one where we rank #1."
+    },
+    "loop": {
+      "zh": "把「模型干傻了卡死 → 博士生赶紧抄起手柄人工接管救场」包装成高大上的自进化数据飞轮。",
+      "en": "Packaging 'robot froze so the PhD student grabbed the joystick to save the demo' as a self-improving flywheel."
+    },
+    "results": {
+      "zh": "「超出预期」= 调了一百组玄学超参终于有一组干翻 Baseline；「换成意想不到的物体」= 拍了 50 条视频精挑出 1 条没掉地上的放主页。",
+      "en": "'Exceeded expectations' = seed 42 finally beat baseline; 'unseen object' = 1 cherry-picked clip out of 50 takes."
+    },
+    "vision": {
+      "zh": "不管加了什么小模块，最后一段必须强行升华到 AGI / 通用智能，不然显得格局不够大。",
+      "en": "Mandatory closing paragraph: no matter how small the module, escalate straight to AGI."
+    },
+    "links": {
+      "zh": "大 Bench 时代底部四件套圣物：缺一个图标都感觉论文档次掉了一截。",
+      "en": "The sacred 4-link footer. Missing even one emoji makes reviewers suspicious."
+    }
+  },
+  "emojiCipherDecode": [
+    {
+      "emoji": "🤖",
+      "zh": "各位老师同学好，借贵群宣传一下我们最近的工作【英文名】",
+      "truth_zh": "（群发 38 个微信群标准起手式，自带 AI 润色味）",
+      "en": "Hi everyone! Excited to share our latest work [Acronym]",
+      "truth_en": "(Standard copy-paste opener blasted across X & Slack)"
+    },
+    {
+      "emoji": "📦",
+      "zh": "数据不够，我们搞了个【XX-Dataset】+ 清晰 Scaling 趋势",
+      "truth_zh": "（把开源数据拼盘打包改名，三个点画出 Scaling Law）",
+      "en": "Not enough data? We built [XX-Dataset] with clear scaling laws",
+      "truth_en": "(Repackaged existing data + 3 dots forming a line)"
+    },
+    {
+      "emoji": "📊",
+      "zh": "评测不统一，我们搞了个【XX-Bench】，重新定义成功",
+      "truth_zh": "（别人榜上打不过，自己造个新 Bench 稳拿 SOTA）",
+      "en": "Fragmented evals? We introduce [XX-Bench] to redefine success",
+      "truth_en": "(Invented a brand-new benchmark where our method wins #1)"
+    },
+    {
+      "emoji": "🔄",
+      "zh": "闭环没打通，我们提出【XX-Loop】，发现失败→主动求助→接管学习",
+      "truth_zh": "（模型寄了就叫博士生拿手柄遥操，美其名曰数据飞轮）",
+      "en": "No closed loop? Meet [XX-Loop]: detect failure → ask human → learn",
+      "truth_en": "(Model gets stuck → grad student intervenes with joystick)"
+    },
+    {
+      "emoji": "🚀",
+      "zh": "实验结果超出预期，仿真 SOTA + 真机暴涨 + 意外泛化",
+      "truth_zh": "（50 条录屏里精挑 1 条 1x 加速放主页的神奇涌现）",
+      "en": "Results exceeded expectations: Sim SOTA + real-world jump + emergent skills",
+      "truth_en": "(Best of 50 takes at 2x speed on the project page)"
+    },
+    {
+      "emoji": "🙏",
+      "zh": "权重近期 release，辛苦点个 GitHub Star 和 HF Upvote",
+      "truth_zh": "（Star 先给我，权重等中稿/毕业/下辈子）",
+      "en": "Weights coming soon™—please drop a GitHub Star & HF Upvote!",
+      "truth_en": "(Give Star today; checkpoints live forever as `- [ ] TODO`)"
+    },
+    {
+      "emoji": "📄 🌐 💻 🤗",
+      "zh": "Paper | Project Page | GitHub | HF Papers 标准四件套",
+      "truth_zh": "（其中 GitHub 点进去大概率只有一个 README 和 teaser.gif）",
+      "en": "Paper | Project Page | GitHub | HF Papers (The Sacred 4-Pack)",
+      "truth_en": "(GitHub link currently leads to a Coming Soon badge)"
+    }
+  ],
+  "randomPresets": [
+    {
+      "tag": "🔥 经典原味",
+      "tag_en": "🔥 Classic Meme",
+      "track": "embodied",
+      "name": "OmniFold-VLA",
+      "org": "某双一流高校 & 某具身独角兽",
+      "org_en": "Top University & Embodied Unicorn",
+      "can_do": "在固定工位把衣服叠整齐",
+      "can_do_en": "fold a T-shirt on one exact lab bench",
+      "cant_do": "把这张桌子搬到隔壁屋再叠一遍",
+      "cant_do_en": "fold the same shirt after moving the table to the next room",
+      "module": "跨工位时空对齐模块",
+      "module_en": "Cross-Desk Spatio-Temporal Alignment",
+      "metric_from": "38.5%",
+      "metric_to": "84.2%",
+      "surprise_obj": "一件被猫抓烂的卫衣",
+      "surprise_obj_en": "a hoodie shredded by a lab cat",
+      "openSource": "quantum",
+      "hypeLevel": 2
+    },
+    {
+      "tag": "🥡 实验室痛点",
+      "tag_en": "🥡 Lab Takeout",
+      "track": "embodied",
+      "name": "UniTakeout-VLA",
+      "org": "摸鱼机器人研究院",
+      "org_en": "Midnight Lab Robotics",
+      "can_do": "把桌面上的水杯挪 5 厘米",
+      "can_do_en": "push a paper cup 5 centimeters to the left",
+      "cant_do": "下楼去外卖柜精准帮导师把午饭拿上来",
+      "cant_do_en": "go downstairs and grab the advisor's takeout from the locker",
+      "module": "多模态外卖密码识别闭环",
+      "module_en": "Multimodal Locker-PIN Closed Loop",
+      "metric_from": "12.0%",
+      "metric_to": "91.4%",
+      "surprise_obj": "半块凉掉且漏油的煎饼果子",
+      "surprise_obj_en": "a half-eaten cold burrito leaking sauce",
+      "openSource": "quantum",
+      "hypeLevel": 3
+    },
+    {
+      "tag": "🤡 套娃宣发本工具",
+      "tag_en": "🤡 Meta Self-Hype",
+      "track": "general",
+      "name": "BigBenchGen",
+      "org": "GitHub 摸鱼开源社区",
+      "org_en": "Open-Source PaperHype Collective",
+      "can_do": "熬三个月大夜把论文肝完",
+      "can_do_en": "pull 15 all-nighters to finish a top-conference paper",
+      "cant_do": "在 30 秒内体面地发完微信群、小红书和 X",
+      "cant_do_en": "write a hype thread with the exact right emojis in 30 seconds",
+      "module": "审稿人透视眼 + 纯 Emoji 脱水模块",
+      "module_en": "Reviewer X-Ray & Emoji Compression Module",
+      "metric_from": "3.2%",
+      "metric_to": "99.9%",
+      "surprise_obj": "一篇还没来得及跑完消融实验的草稿",
+      "surprise_obj_en": "a draft whose ablation table is still running on GPU 7",
+      "openSource": "honest",
+      "hypeLevel": 3
+    },
+    {
+      "tag": "📝 审稿人破防",
+      "tag_en": "📝 Reviewer #2",
+      "track": "llm",
+      "name": "Rebuttal-R1",
+      "org": "赶稿前夜智能体组",
+      "org_en": "Deadline-Eve Agent Lab",
+      "can_do": "在奥数竞赛题上拿到金牌",
+      "can_do_en": "win gold medals on olympiad math benchmarks",
+      "cant_do": "在 Rebuttal 阶段把 Reviewer #2 的 3 分掰回 6 分",
+      "cant_do_en": "convince Reviewer #2 to raise a borderline reject to a weak accept",
+      "module": "高情商致谢与温柔反驳闭环",
+      "module_en": "Polite-Pushback & Thank-You-for-Insightful-Feedback Loop",
+      "metric_from": "18.6%",
+      "metric_to": "76.5%",
+      "surprise_obj": "一条明显没看懂 Method 就给拒稿的 3 行审稿意见",
+      "surprise_obj_en": "a 3-sentence reject review that clearly skipped Section 3",
+      "openSource": "quantum",
+      "hypeLevel": 2
+    },
+    {
+      "tag": "🔥 炼丹玄学",
+      "tag_en": "🔥 Seed 42 Magic",
+      "track": "general",
+      "name": "Seed42-Bench",
+      "org": "玄学超参联合实验室",
+      "org_en": "Stochastic Hyperparam Consortium",
+      "can_do": "在固定随机种子 42 上刷出 SOTA",
+      "can_do_en": "hit SOTA on random seed 42",
+      "cant_do": "换个种子 43 还能稳住不掉点",
+      "cant_do_en": "reproduce the exact same number on seed 43",
+      "module": "即插即用随机种子对齐头（仅增 0.02M 参数）",
+      "module_en": "Plug-and-Play Seed Alignment Head (+0.02M params)",
+      "metric_from": "79.1%",
+      "metric_to": "80.4%",
+      "surprise_obj": "一块刚抢到但显存快满的 A100",
+      "surprise_obj_en": "an A100 with 2GB VRAM left at 3 AM",
+      "openSource": "vaporware",
+      "hypeLevel": 3
+    },
+    {
+      "tag": "🎬 世界模型整活",
+      "tag_en": "🎬 Hairline 4D",
+      "track": "vision",
+      "name": "Hairline-4D",
+      "org": "凌晨三点多模态组",
+      "org_en": "3AM Multimodal Group",
+      "can_do": "生成 4K 电影级赛博猫猫走路",
+      "can_do_en": "render 4K cinematic cyberpunk cats",
+      "cant_do": "物理一致地预测博士生读博五年的发际线轨迹",
+      "cant_do_en": "physically simulate a PhD student's hairline across 5 deadlines",
+      "module": "长程跨年物理退化注意力机制",
+      "module_en": "Long-Horizon Multi-Year Physics Attention",
+      "metric_from": "47.0%",
+      "metric_to": "93.8%",
+      "surprise_obj": "一位每天只喝冰美式但坚持不秃的卷王",
+      "surprise_obj_en": "an iced-americano-powered outlier who kept full hair",
+      "openSource": "quantum",
+      "hypeLevel": 2
+    },
+    {
+      "tag": "💻 LaTeX 救星",
+      "tag_en": "💻 LaTeX Rescue",
+      "track": "llm",
+      "name": "OverleafGuard-Agent",
+      "org": "截稿前十分钟实验室",
+      "org_en": "Ten-Minutes-Before-DDL Lab",
+      "can_do": "一次性写出 500 行精美的 Python 脚手架",
+      "can_do_en": "write 500 lines of clean Python from scratch",
+      "cant_do": "在截稿前 5 分钟把超出的 0.3 页安全压回 8 页限制内",
+      "cant_do_en": "squeeze 8.3 pages down to the 8-page limit 5 minutes before DDL",
+      "module": "无损负间距 vspace 与图注极限压缩闭环",
+      "module_en": "Lossless Negative-Vspace & Caption Squeeze Loop",
+      "metric_from": "31.5%",
+      "metric_to": "98.2%",
+      "surprise_obj": "一张死活往下一页跑的跨双栏大表格",
+      "surprise_obj_en": "a stubborn two-column table that refuses to leave page 9",
+      "openSource": "honest",
+      "hypeLevel": 2
+    },
+    {
+      "tag": "☕ 真实工位危机",
+      "tag_en": "☕ Coffee Crisis",
+      "track": "embodied",
+      "name": "MopAnything-WAM",
+      "org": "开放工位具身中心",
+      "org_en": "Open-Desk Embodied Center",
+      "can_do": "在干净桌面优雅地抓起一根香蕉",
+      "can_do_en": "gracefully pick up a plastic banana on a spotless table",
+      "cant_do": "在机械臂打翻冰美式后自己把桌面擦干净",
+      "cant_do_en": "wipe up the iced coffee after the arm itself knocks it over",
+      "module": "紧急抽纸巾自救世界模型",
+      "module_en": "Emergency Tissue-Grab World Action Model",
+      "metric_from": "24.8%",
+      "metric_to": "88.1%",
+      "surprise_obj": "一包只剩最后两张且很难抽出的维达纸巾",
+      "surprise_obj_en": "a tissue pack with only two stubborn sheets left",
+      "openSource": "quantum",
+      "hypeLevel": 3
+    }
+  ],
+  "slotPools": {
+    "name": {
+      "zh": [
+        "OmniFold-VLA",
+        "UniTakeout-0",
+        "Seed42-Bench",
+        "Rebuttal-R1",
+        "MopAnything-WAM",
+        "Hairline-4D",
+        "OverleafGuard",
+        "PlugAndPray",
+        "ZeroCode-Loop",
+        "ScaleByPPT"
+      ],
+      "en": [
+        "OmniFold-VLA",
+        "UniTakeout-0",
+        "Seed42-Bench",
+        "Rebuttal-R1",
+        "MopAnything-WAM",
+        "Hairline-4D",
+        "OverleafGuard",
+        "PlugAndPray",
+        "ZeroCode-Loop",
+        "ScaleBySlide"
+      ]
+    },
+    "org": {
+      "zh": [
+        "某双一流高校 & 某具身独角兽",
+        "凌晨三点炼丹实验室",
+        "摸鱼机器人研究院",
+        "玄学超参联合中心",
+        "截稿前十分钟突击队",
+        "Open-PPT 具身联盟"
+      ],
+      "en": [
+        "Top University & Embodied Unicorn",
+        "3AM Alchemy Lab",
+        "Midnight Robotics Institute",
+        "Stochastic Seed-42 Consortium",
+        "Ten-Minutes-Before-DDL Group",
+        "Open-Slide Foundation"
+      ]
+    },
+    "can_do": {
+      "zh": [
+        "在固定工位把衣服叠整齐",
+        "把桌面上的水杯往左挪 5 厘米",
+        "在随机种子 42 上稳定刷出 SOTA",
+        "一秒写出 500 行漂亮样板代码",
+        "生成 5 秒高颜值慢动作特写",
+        "在奥数竞赛题上乱杀拿金牌"
+      ],
+      "en": [
+        "fold a T-shirt on one exact lab desk",
+        "push a paper cup 5cm to the left",
+        "hit SOTA reliably on random seed 42",
+        "generate 500 lines of boilerplate code",
+        "render a pretty 5-second slow-mo clip",
+        "win gold medals on olympiad math"
+      ]
+    },
+    "cant_do": {
+      "zh": [
+        "把这张桌子搬到隔壁屋再叠一遍",
+        "在换盏台灯或换块桌布后还不寄",
+        "下楼去外卖柜精准帮导师把午饭拿上来",
+        "换个随机种子 43 还不掉点",
+        "在 Rebuttal 阶段把 Reviewer #2 的 3 分掰回 6 分",
+        "在截稿前 5 分钟把 8.3 页无损压回 8 页限制内",
+        "在机械臂打翻冰美式后自己抽纸把桌子擦干净"
+      ],
+      "en": [
+        "fold the same shirt after moving the desk next door",
+        "survive someone moving the desk lamp by 10cm",
+        "grab the advisor's takeout from the downstairs locker",
+        "keep the same accuracy on random seed 43",
+        "turn Reviewer #2's 3 into a weak accept",
+        "squeeze 8.3 pages into the 8-page limit before DDL",
+        "wipe up the iced coffee after knocking it over itself"
+      ]
+    },
+    "module": {
+      "zh": [
+        "跨工位时空动作闭环模块",
+        "即插即用种子对齐头（仅增 0.02M 参数）",
+        "人工遥操兜底自进化飞轮",
+        "无损负间距 vspace 极限压缩器",
+        "高情商审稿致谢路由网络",
+        "紧急抽纸巾物理世界模型"
+      ],
+      "en": [
+        "Cross-Desk Spatio-Temporal Action Loop",
+        "Plug-and-Play Seed Alignment Head (+0.02M params)",
+        "Human-Joystick-Takeover Data Flywheel",
+        "Lossless Negative-Vspace Compression Router",
+        "Polite-Rebuttal Alignment Module",
+        "Emergency Tissue-Grab World Model"
+      ]
+    },
+    "metric_from": {
+      "zh": [
+        "38.5%",
+        "12.0%",
+        "42.3%",
+        "79.1%",
+        "18.6%",
+        "24.8%"
+      ],
+      "en": [
+        "38.5%",
+        "12.0%",
+        "42.3%",
+        "79.1%",
+        "18.6%",
+        "24.8%"
+      ]
+    },
+    "metric_to": {
+      "zh": [
+        "84.2%",
+        "91.4%",
+        "88.7%",
+        "80.4%",
+        "96.5%",
+        "99.1%"
+      ],
+      "en": [
+        "84.2%",
+        "91.4%",
+        "88.7%",
+        "80.4%",
+        "96.5%",
+        "99.1%"
+      ]
+    },
+    "surprise_obj": {
+      "zh": [
+        "半块凉掉且漏油的煎饼果子",
+        "导师泡满枸杞的保温杯",
+        "一件被实验室橘猫抓烂的卫衣",
+        "一块显存只剩 200MB 的 A100",
+        "一包只剩最后两张死活抽不出的纸巾",
+        "一条明显没看 Method 的三行拒稿意见"
+      ],
+      "en": [
+        "a cold half-eaten burrito leaking sauce",
+        "the advisor's sacred thermos mug",
+        "a hoodie shredded by the lab cat",
+        "an A100 with 200MB VRAM left at 3 AM",
+        "a tissue pack with two stubborn sheets left",
+        "a 3-line review that clearly skipped Section 3"
+      ]
+    }
+  },
+  "fourPackEasterEggs": {
+    "paper": {
+      "zh": "📄 arXiv:2612.04242v1 — 截稿前 47 秒极限提交，全文共使用了 19 处 \\vspace{-3.5mm} 才压进 8 页正文。",
+      "en": "📄 arXiv:2612.04242v1 — Submitted 47s before DDL; survived the 8-page limit via nineteen \\vspace{-3.5mm} hacks."
+    },
+    "page": {
+      "zh": "🌐 Project Page — 顶部自动播放 4 倍速丝滑真机视频（注：从连续录制的 52 次翻车素材中精挑第 47 条剪辑而成）。",
+      "en": "🌐 Project Page — Autoplaying 4x-speed robot video (cherry-picked Take #47 out of 52 bloopers)."
+    },
+    "github_honest": {
+      "zh": "💻 GitHub Repo — 居然真有 src/、train.py 和一键运行脚本！科研界活菩萨，建议立刻 Star！",
+      "en": "💻 GitHub Repo — Wait, train.py and checkpoints are actually here?! Certified saint—smash Star!"
+    },
+    "github_quantum": {
+      "zh": "💻 GitHub Repo — 仓库内含：README.md、LICENSE、assets/teaser.gif，以及三行 - [ ] Release code & weights (Coming soon)。",
+      "en": "💻 GitHub Repo — Contains: README.md, LICENSE, teaser.gif, and - [ ] Release code & weights (Coming soon)."
+    },
+    "github_vaporware": {
+      "zh": "💻 GitHub Repo — 空空如也，连 requirements.txt 都没建，但已经在 README 挂上了 Star History 折线图和微信群二维码。",
+      "en": "💻 GitHub Repo — Zero .py files, zero requirements.txt, yet already features a Star History chart in README."
+    },
+    "hf": {
+      "zh": "🤗 HF Daily Papers — 全组同门加隔壁实验室一共 18 个人凌晨准时排队点 Upvote，成功冲进今日前三！",
+      "en": "🤗 HF Daily Papers — 18 labmates mobilized at midnight to upvote it straight into Today's Top 3!"
+    }
+  }
+}

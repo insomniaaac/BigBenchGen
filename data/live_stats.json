@@ -1,0 +1,210 @@
+{
+  "updated_at": "2026-12-03 07:25 UTC",
+  "sources": [
+    "Hugging Face Daily Papers (100 篇热门论文)",
+    "公开论文 GitHub README (54 个仓库)",
+    "arXiv 最新提交 (140 篇: cs.RO / cs.CL / cs.CV / cs.AI)"
+  ],
+  "headline": {
+    "hf_papers_sampled": 100,
+    "readmes_sampled": 54,
+    "arxiv_sampled": 140,
+    "bench_ratio": 53.0,
+    "agent_ratio": 38.0,
+    "framework_ratio": 32.0,
+    "coming_soon_ratio": 33.3,
+    "star_begging_ratio": 7.4,
+    "four_pack_ratio": 50.0,
+    "wechat_group_ratio": 3.7
+  },
+  "buzzwords": [
+    {
+      "label": "Bench / Benchmark",
+      "count": 53,
+      "ratio": 53.0
+    },
+    {
+      "label": "Agent / Agentic",
+      "count": 38,
+      "ratio": 38.0
+    },
+    {
+      "label": "Framework",
+      "count": 32,
+      "ratio": 32.0
+    },
+    {
+      "label": "Open-Source / Open",
+      "count": 25,
+      "ratio": 25.0
+    },
+    {
+      "label": "World Model",
+      "count": 21,
+      "ratio": 21.0
+    },
+    {
+      "label": "General / Generalist",
+      "count": 15,
+      "ratio": 15.0
+    },
+    {
+      "label": "Reasoning",
+      "count": 13,
+      "ratio": 13.0
+    },
+    {
+      "label": "VLA / Embodied",
+      "count": 13,
+      "ratio": 13.0
+    },
+    {
+      "label": "SOTA",
+      "count": 13,
+      "ratio": 13.0
+    },
+    {
+      "label": "Multimodal",
+      "count": 11,
+      "ratio": 11.0
+    },
+    {
+      "label": "End-to-End",
+      "count": 8,
+      "ratio": 8.0
+    },
+    {
+      "label": "Scaling",
+      "count": 7,
+      "ratio": 7.0
+    }
+  ],
+  "title_formulas": [
+    {
+      "label": "X: Subtitle (冒号起名法)",
+      "count": 68,
+      "ratio": 68.0
+    },
+    {
+      "label": "...Agent / ...Loop (智能体闭环法)",
+      "count": 9,
+      "ratio": 9.0
+    },
+    {
+      "label": "...Bench (大 Bench 命名法)",
+      "count": 4,
+      "ratio": 4.0
+    },
+    {
+      "label": "Unified / Omni / Uni... (大一统命名法)",
+      "count": 3,
+      "ratio": 3.0
+    },
+    {
+      "label": "Scaling ... (大力出奇迹法)",
+      "count": 1,
+      "ratio": 1.0
+    },
+    {
+      "label": "Towards ... (迈向宏大法)",
+      "count": 0,
+      "ratio": 0.0
+    }
+  ],
+  "top_emojis": [
+    {
+      "emoji": "📄",
+      "score": 9
+    },
+    {
+      "emoji": "🚀",
+      "score": 7
+    },
+    {
+      "emoji": "⭐",
+      "score": 6
+    },
+    {
+      "emoji": "🤗",
+      "score": 6
+    },
+    {
+      "emoji": "📊",
+      "score": 5
+    },
+    {
+      "emoji": "💻",
+      "score": 5
+    },
+    {
+      "emoji": "📝",
+      "score": 3
+    },
+    {
+      "emoji": "🔥",
+      "score": 3
+    },
+    {
+      "emoji": "🌐",
+      "score": 3
+    },
+    {
+      "emoji": "✨",
+      "score": 3
+    },
+    {
+      "emoji": "📦",
+      "score": 3
+    },
+    {
+      "emoji": "🛠️",
+      "score": 2
+    }
+  ],
+  "anonymized_coming_soon_todos": [
+    "Training and inference code",
+    "Hugging Face checkpoints",
+    "Inference code and pretrained checkpoint",
+    "Interactive demo",
+    "CARLA traversal dataset and training code",
+    "Inference code and XX checkpoint (Hugging Face)",
+    "Sample blocks worlds and the demo",
+    "Code-world editing and canvas rendering",
+    "Release dataset",
+    "Release code"
+  ],
+  "arxiv_tracks": [
+    {
+      "category": "cs.RO",
+      "name": "具身智能 / 机器人 (cs.RO)",
+      "sampled": 35,
+      "bench_ratio": 17.1,
+      "framework_ratio": 48.6,
+      "outperform_ratio": 5.7
+    },
+    {
+      "category": "cs.CL",
+      "name": "大模型 / Agent (cs.CL)",
+      "sampled": 35,
+      "bench_ratio": 20.0,
+      "framework_ratio": 37.1,
+      "outperform_ratio": 5.7
+    },
+    {
+      "category": "cs.CV",
+      "name": "计算机视觉 / AIGC (cs.CV)",
+      "sampled": 35,
+      "bench_ratio": 34.3,
+      "framework_ratio": 40.0,
+      "outperform_ratio": 14.3
+    },
+    {
+      "category": "cs.AI",
+      "name": "通用 AI / 推理 (cs.AI)",
+      "sampled": 35,
+      "bench_ratio": 28.6,
+      "framework_ratio": 31.4,
+      "outperform_ratio": 8.6
+    }
+  ]
+}
