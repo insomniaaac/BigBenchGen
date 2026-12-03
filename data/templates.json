@@ -1,5 +1,5 @@
 {
-  "version": "3.2.0",
+  "version": "3.3.0",
   "meta": {
     "name": "BigBenchGen",
     "subtitle_zh": "大 Bench 时代的万能公式",
@@ -65,8 +65,8 @@
       "loop_flow_en": "[Miss Grasp] → [Call Grad Student] → [Learn from Joystick Rescue]",
       "sim_metric_zh": "SimplerEnv / LIBERO 仿真榜",
       "sim_metric_en": "SimplerEnv & LIBERO benchmarks",
-      "real_metric_zh": "不换背景真机一次成功率",
-      "real_metric_en": "real-robot success rate",
+      "real_metric_zh": "换工位真机一次成功率",
+      "real_metric_en": "cross-desk real-robot success rate",
       "vision_zh": "通用具身智能",
       "vision_en": "general-purpose Embodied AGI",
       "defaults": {
@@ -77,8 +77,8 @@
         "can_do_en": "fold a T-shirt on one exact lab desk",
         "cant_do": "把这张桌子搬到隔壁屋再叠一遍",
         "cant_do_en": "fold the same shirt after moving the desk next door",
-        "module": "跨工位时空动作对齐模块",
-        "module_en": "Cross-Desk Spatio-Temporal Action Alignment",
+        "module": "跨工位抗换桌布时空对齐模块",
+        "module_en": "Cross-Desk Tablecloth-Invariant Alignment",
         "metric_from": "38.5%",
         "metric_to": "84.2%",
         "surprise_obj": "一件被实验室橘猫抓烂的卫衣",
@@ -213,7 +213,7 @@
         "org_en": "Bare-Metal CUDA Collective",
         "can_do": "在 8 张 H100 上丝滑跑满血大模型",
         "can_do_en": "serve frontier models smoothly on 8× H100s",
-        "cant_do": "在实验室仅剩的一张 24G 游戏卡上多输一句话不爆显存",
+        "cant_do": "在实验室仅剩的一张 24G 游戏卡上撑过两轮对话不爆显存",
         "cant_do_en": "fit a 70B model on one 24GB card without instant CUDA OOM",
         "module": "0.58-bit 融合算子与主板内存闪移调度器",
         "module_en": "0.58-bit Fused Epilogue Kernel & Pinned-RAM Swapper",
@@ -231,8 +231,8 @@
       "defaultEmojiPack": "ai4science",
       "label_zh": "AI4Science",
       "label_en": "AI4Science / Bio",
-      "model_type_zh": "蛋白质 / 分子 / 材料生成基础模型",
-      "model_type_en": "Biomolecular / Materials Foundation Model",
+      "model_type_zh": "AI4Science 科学基础模型",
+      "model_type_en": "AI4Science Foundation Model",
       "domain_zh": "干实验算得爽、湿实验师弟也真能做出来的闭环发现",
       "domain_en": "de novo design that wet-lab grad students can actually synthesize",
       "dataset_sources_zh": "【十亿天然序列】、【量子化学 DFT 轨迹】和【通风橱失败台账】",
@@ -300,7 +300,7 @@
       "vision_zh": "安全可靠且不装傻说教的通用智能",
       "vision_en": "aligned AI that doesn't lecture devs about `kill -9`",
       "defaults": {
-        "name": "GrandmaShield",
+        "name": "LullabyGuard",
         "org": "红蓝对抗攻防前线",
         "org_en": "Frontier Red-Team Lab",
         "can_do": "严词拦截一切带敏感词的直球提问",
@@ -351,7 +351,7 @@
         "org_en": "Full-Duplex Speech Lab",
         "can_do": "90 毫秒极速开口并逼真模拟叹气和笑声",
         "can_do_en": "respond in 90ms with realistic chuckles and sighs",
-        "cant_do": "分清我是在「思考大喘气」还是「讲完了」，别每三秒疯狂抢我话",
+        "cant_do": "分清我是在「思考大喘气」还是「讲完了」而不每三秒疯狂抢话",
         "cant_do_en": "tell a thinking breath from end-of-turn without interrupting me",
         "module": "呼吸韵律级话轮转换预测闭环",
         "module_en": "Breath-Prosody Turn-Taking Prediction Loop",
@@ -397,7 +397,7 @@
         "org_en": "Stochastic Seed-42 Consortium",
         "can_do": "在祖传黄金随机种子 42 上刷出全场 SOTA",
         "can_do_en": "hit SOTA reliably on golden random seed 42",
-        "cant_do": "把随机种子改成 43 之后还不掉 0.8 个点",
+        "cant_do": "在把随机种子改成 43 之后稳住不掉 0.8 个点",
         "cant_do_en": "survive changing `--seed 42` to `--seed 43` without dropping 0.8%",
         "module": "即插即用种子免疫对齐头（仅增 0.02M 参数）",
         "module_en": "Seed-Immune Plug-and-Play Alignment Head (+0.02M params)",
@@ -417,8 +417,8 @@
       "label_en": "😇 Truly Open (Code + Weights Live)",
       "zh": "论文、主页、训练与推理代码、全部模型权重和一键复现脚本均已完整开源！欢迎复现、交流、拍砖。觉得有意思的话，辛苦顺手点个 GitHub Star 和 HF Upvote，感谢支持 🙏",
       "en": "Paper, project page, full training/inference code, and pretrained weights are ALL live right now! Feel free to reproduce or open issues. A GitHub Star & HF Upvote would mean a lot 🙏",
-      "xray_zh": "良心作者，科研界活菩萨，点进去居然真的有 train.py 和能下载的权重！赶紧 Star 供起来！",
-      "xray_en": "Certified academic saint. Everything actually runs out of the box—smash Star immediately."
+      "xray_zh": "科研界濒危活菩萨：点进去居然真有 train.py、权重直链和能跑通的 demo，赶紧 Star 供起来！",
+      "xray_en": "Endangered academic saint. Everything actually runs out of the box—smash Star before they delete it."
     },
     "quantum": {
       "id": "quantum",
@@ -426,7 +426,7 @@
       "label_en": "⏳ Quantum Open (Coming Soon™)",
       "zh": "论文、主页、代码框架都放下面了。权重和真机部署方案近期 release，欢迎复现、交流、拍砖！觉得有意思的话，辛苦大家先点个 GitHub Star 和 HF Upvote，感谢支持 🙏",
       "en": "Paper, project page, and repo are linked below. Pretrained weights and deployment scripts are coming soon (stay tuned!). Please drop a GitHub Star & HF Upvote 🙏",
-      "xray_zh": "「近期 release」= 等中稿以后 / 等清理完硬编码绝对路径 / 等一作毕业以后（大概率永久冻在 README 的 [ ] 待办框里）。",
+      "xray_zh": "「近期 release」= 等中稿以后 / 等删干净硬编码路径 / 等一作毕业以后（大概率永生在 README 的 `- [ ]` 复选框里）。",
       "xray_en": "\"Coming soon\" = after camera-ready, after graduation, or frozen forever as `- [ ] Release checkpoints`."
     },
     "vaporware": {
@@ -435,46 +435,46 @@
       "label_en": "🚧 Vaporware (README-Only)",
       "zh": "论文和炫酷项目主页已上线！由于代码正在深度重构对齐内部底座，目前仓库先开源了 README.md 与里程碑清单（Star 破 1000 解锁推理脚本，破 5000 开放权重申请表单），感谢支持 🙏",
       "en": "Paper & shiny project page are live! While we refactor our internal codebase, we've open-sourced README.md and our roadmap checklist first (inference unlocks at 1k Stars!). Thanks 🙏",
-      "xray_zh": "点开 GitHub 一看：只有 LICENSE、README.md 和一张 48MB 的 teaser.gif，连 requirements.txt 都没建，但已经挂上了 Star History 折线图。",
-      "xray_en": "Repo contents: `README.md`, `LICENSE`, and `teaser.gif`. Zero lines of Python, plus a Star History chart."
+      "xray_zh": "点开 GitHub 验货结果：只有 LICENSE、README.md 和一张 48MB 的 teaser.gif，连 requirements.txt 都没建，但 Star History 折线图早就挂好了。",
+      "xray_en": "Repo contents: `README.md`, `LICENSE`, and `teaser.gif`. Zero lines of Python, plus an ambitious Star History chart."
     }
   },
   "xrayDictionary": {
     "intro": {
-      "zh": "潜台词：刚拿到 arXiv 号，黄金 15 分钟内必须同步铺满微信群、小红书和 X 抢占缩写命名权。",
-      "en": "Subtext: Just got the arXiv ID—blasting every channel within 15 minutes to claim the acronym."
+      "zh": "刚拿到 arXiv 号的黄金 15 分钟内，必须同步铺满微信群、小红书和 X，慢一秒英文缩写就被隔壁组抢注了。",
+      "en": "Just got the arXiv ID—blasting every channel within 15 minutes before another lab squats the acronym."
     },
     "problem": {
-      "zh": "精准拉踩全同行（顺便背刺自己半年前上一篇工作）：只要把工位台灯往左挪十厘米，成功率当场腰斩。",
-      "en": "Translation: Overfitted to one exact lab setup; move the desk lamp 10cm and performance halves."
+      "zh": "优雅拉踩全同行（顺手背刺半年前自己的上一篇工作）：只要工位台灯往左挪十厘米，成功率当场腰斩。",
+      "en": "Translation: Overfitted to one exact lab desk; move the desk lamp 10cm and performance drops by half."
     },
     "bottleneck": {
-      "zh": "万能三板斧起手式：不管真问题是什么，先拆成「数据 + 评测 + 闭环」三件套，工作量看着直接像三篇顶会。",
-      "en": "The Holy Trinity of AI framing: split into Data + Bench + Loop so one paper reads like three."
+      "zh": "万能三板斧起手式：不管真问题是什么，先硬拆成「数据 + 评测 + 闭环」三件套，工作量看着直接像三篇顶会。",
+      "en": "The Holy Trinity of AI framing: split any 1-trick tweak into Data + Bench + Loop so it reads like three papers."
     },
     "dataset": {
-      "zh": "把社区现有的四个开源数据集洗一遍拼在一起改名叫 XX-Dataset；「清晰 Scaling 趋势」= 横轴取 log 后跑了三个点刚好斜向上。",
-      "en": "Repackaged 4 existing datasets under a new name; 'clear scaling law' = 3 points plotted on a log axis."
+      "zh": "把四个开源数据集洗一遍拼成大杂烩改名叫 XX-Dataset；「清晰 Scaling 趋势」= 横轴取 log 后跑了三个点刚好斜向上。",
+      "en": "Repackaged 4 existing datasets under a shiny name; 'clear scaling law' = 3 dots on a log axis leaning upward."
     },
     "bench": {
-      "zh": "经典 xkcd #927 定律：在别人的 Benchmark 上刷不过 Baseline，于是量身定制一个自己稳拿第一的 Bench，顺便「重新定义成功」。",
-      "en": "Classic xkcd #927: couldn't beat baselines on existing evals, so we built a new Bench where we rank #1."
+      "zh": "经典 xkcd #927 定律：在别人榜单上刷不过 Baseline，于是量身定制一个自己稳拿第一的 Bench，美其名曰「重新定义成功」。",
+      "en": "Classic xkcd #927: couldn't beat baselines on existing evals, so we invented a Bench where we comfortably rank #1."
     },
     "loop": {
-      "zh": "把「模型跑崩卡死 → 博士生眼疾手快抄起手柄人工接管救场」优雅包装成自进化数据飞轮。",
-      "en": "Packaging 'model froze so the grad student grabbed the joystick' as an autonomous data flywheel."
+      "zh": "把「模型干傻卡死 → 博士生眼疾手快抄起手柄人工接管救场」优雅包装成自进化数据飞轮。",
+      "en": "Rebranding 'model froze so the grad student grabbed the joystick' as an autonomous self-evolving flywheel."
     },
     "results": {
-      "zh": "「超出预期」= 炼了一百组随机种子终于撞出 Seed 42 干翻 Baseline；「意外泛化」= 拍了 50 条翻车视频精挑出第 47 条 4 倍速放主页。",
+      "zh": "「超出预期」= 炼了一百组种子终于撞出 Seed 42 干翻 Baseline；「意外泛化」= 连拍 50 条翻车废片精挑第 47 条 4 倍速放主页。",
       "en": "'Exceeded expectations' = seed 42 finally won; 'emergent OOD' = Take #47 out of 50 bloopers at 4x speed."
     },
     "vision": {
-      "zh": "不管只是加了个两行 LayerNorm 还是改了个 Loss 权重，结尾必须强行升华到通往 AGI 的关键一步。",
-      "en": "Mandatory closing escalation: even a 2-line LayerNorm tweak must be framed as a stepping stone to AGI."
+      "zh": "哪怕正文只是改了两行 LayerNorm 或调了个 Loss 权重，结尾也必须强行升华到通往 AGI 的关键一步。",
+      "en": "Mandatory closing escalation: even a 2-line LayerNorm tweak must be framed as a milestone toward AGI."
     },
     "links": {
-      "zh": "大 Bench 时代底部四件套圣物：哪怕两个链接点进去还是 Coming Soon，四个图标也必须整整齐齐。",
-      "en": "The sacred 4-emoji footer. Even if two links say 'Coming Soon', all four icons must stand in formation."
+      "zh": "大 Bench 时代底部四件套圣物：哪怕两个链接点进去还是 Coming Soon，四个图标也必须排成整齐方阵。",
+      "en": "The sacred 4-emoji footer. Even if two links say 'Coming Soon', all four icons must stand in military formation."
     }
   },
   "emojiPacks": {
@@ -494,9 +494,9 @@
         {
           "emoji": "🤖",
           "zh": "各位老师同学好，借贵群宣传一下我们最近的工作【英文名】",
-          "truth_zh": "群发 38 个微信群标准起手式，自带浓烈大模型润色味",
+          "truth_zh": "Ctrl+C/V 群发 38 个学术群的标准起手式，自带浓烈大模型润色味",
           "en": "Hi everyone! Excited to share our latest work [Acronym]",
-          "truth_en": "Copy-pasted across 38 Slack/WeChat groups"
+          "truth_en": "Copy-pasted across 38 Slack/WeChat groups within 4 minutes"
         },
         {
           "emoji": "📦",
@@ -529,14 +529,14 @@
         {
           "emoji": "🙏",
           "zh": "权重近期 release，辛苦先点个 GitHub Star 和 HF Upvote",
-          "truth_zh": "Star 今天先骗到手，权重等中稿/毕业/下辈子再放",
+          "truth_zh": "Star 今天先骗到手，权重等中稿 / 毕业 / 下辈子再放",
           "en": "Weights coming soon™—please drop a GitHub Star & HF Upvote",
           "truth_en": "Give Star today; checkpoints live forever in `- [ ] TODO`"
         },
         {
           "emoji": "📄 🌐 💻 🤗",
           "zh": "Paper | Project Page | GitHub | HF Papers 标准四件套",
-          "truth_zh": "其中 GitHub 点进去目前只有 README.md 和一张动图",
+          "truth_zh": "其中 GitHub 点进去目前只有 README.md 和一张 48MB 动图",
           "en": "Paper | Project Page | GitHub | HF Papers (Sacred 4-Pack)",
           "truth_en": "GitHub currently contains zero .py files and one teaser.gif"
         }
@@ -813,7 +813,7 @@
       "items": [
         {
           "emoji": "🔬",
-          "zh": "直面困扰人类百年的 <span style='font-family:monospace'>10^60</span> 级高维化学/生命搜索空间",
+          "zh": "直面困扰人类百年的 10^60 级高维化学 / 生命搜索空间",
           "truth_zh": "导言第一段必须从疾病负担或人类能源危机开始宏大叙事",
           "en": "Tackling the astronomically vast 10^60 chemical/biological space",
           "truth_en": "Intro paragraph starts with curing all human disease"
@@ -878,7 +878,7 @@
         {
           "emoji": "🙇",
           "zh": "衷心感谢审稿人极具洞察力与建设性的宝贵审稿意见！",
-          "truth_zh": "潜台词：大哥你这三行意见明显把我们和另一篇论文看串了吧",
+          "truth_zh": "大哥你这三行意见明显把我们和另一篇论文看串了吧",
           "en": "We sincerely thank the reviewer for their insightful feedback!",
           "truth_en": "You clearly didn't read past the Abstract, Reviewer #2"
         },
@@ -1009,9 +1009,23 @@
       "metric_from": "38.5%",
       "metric_to": "84.2%",
       "surprise_obj": "一件被实验室橘猫抓烂的卫衣",
-      "surprise_obj_en": "a hoodie shredded by a lab cat",
+      "surprise_obj_en": "a hoodie shredded by the lab cat",
       "openSource": "quantum",
-      "hypeLevel": 2
+      "hypeLevel": 2,
+      "trilogy_zh": {
+        "dataset": "📦 数据不够，我们搞了个 OmniFold-Dataset。整合【YouTube 家务叠衣视频】、【博士生凌晨遥操作】和【仿真渲染】，构建了 10 万小时真机轨迹，观察到桌布换得越花越需要数据的 Scaling 趋势。",
+        "bench": "📊 评测不统一，我们搞了个 OmniFold-Bench。覆盖 8 类机械臂本体、120 项换台灯换工位真机叠衣任务，从【台灯挪十厘米不懵】、【衣服掉地上自己捡起来】系统评估，重新定义什么叫「把衣服叠好了」。",
+        "loop": "🔄 闭环没打通，我们提出了 OmniFold-Loop。统一建模【视觉感知、动作分块、摇人接管】，让机械臂能【发现夹空袖子】→【主动喊师兄救场】→【从手柄接管中学习】，把每一次叠成抹布变成下一次叠整齐的数据。",
+        "sim": "SimplerEnv / LIBERO 仿真榜",
+        "real": "换工位真机一次叠衣成功率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Scarce data → Built OmniFold-Dataset from 100K hours of YouTube laundry videos, 3AM grad-student teleop, and IsaacSim cloth renders with clean scaling laws.",
+        "bench": "📊 Fragmented evals → Introduced OmniFold-Bench across 8 robot embodiments and 120 shifted-lamp, swapped-tablecloth tasks, redefining what 'folded' really means.",
+        "loop": "🔄 Broken loop → Proposed OmniFold-Loop: [Miss Sleeve] → [Call Grad Student] → [Learn from Joystick Rescue], turning every crumpled shirt into training fuel.",
+        "sim": "SimplerEnv & LIBERO benchmarks",
+        "real": "cross-desk real-robot fold rate"
+      }
     },
     {
       "featured": true,
@@ -1023,15 +1037,17 @@
       "org": "GitHub 科研整活开源社区",
       "org_en": "BigBenchGen Open-Source Collective",
       "can_do": "熬三个月大夜把顶会论文肝完",
-      "can_do_en": "pull 15 all-nighters to finish a top-conference paper",
-      "cant_do": "在 30 秒内体面写完微信群、小红书、朋友圈和 X 的不同话术宣发稿",
-      "cant_do_en": "ship platform-native hype across X, group chats & RedNote in 30s",
-      "module": "卡片内点词槽摇梗 + Reviewer #2 红笔盖章引擎",
-      "module_en": "Inline Cloze Roller & Reviewer #2 Red-Pen Stamp",
-      "metric_from": "写稿 2 小时",
-      "metric_to": "15 秒出图",
-      "surprise_obj": "预览卡片底部的 💻 GitHub 按钮（点一下能当场验货是不是只有一张 teaser.gif）",
-      "surprise_obj_en": "the 💻 GitHub footer link (click it to inspect if the repo is just teaser.gif)",
+      "can_do_en": "pull 15 all-nighters to finish a top-conf paper",
+      "cant_do": "在 30 秒内切出微信群、X、小红书和朋友圈四套画风的宣发稿",
+      "cant_do_en": "write platform-native hype for X, group chats & RedNote in 30 seconds",
+      "module": "Reviewer #2 红笔盖章与人话破译引擎",
+      "module_en": "Reviewer #2 Red-Pen Stamp & Reality Decoder",
+      "metric_from": "2 小时",
+      "metric_from_en": "2 hours",
+      "metric_to": "15 秒",
+      "metric_to_en": "15 seconds",
+      "surprise_obj": "预览卡片底部可点开验货的 💻 GitHub 按钮",
+      "surprise_obj_en": "the clickable 💻 GitHub footer link that inspects if the repo is just teaser.gif",
       "openSource": "honest",
       "hypeLevel": 2
     },
@@ -1091,7 +1107,7 @@
       "openSource": "honest",
       "hypeLevel": 2,
       "trilogy_zh": {
-        "dataset": "📦 样本不够，我们搞了个 Overleaf-Dataset。收集顶会截稿前夜崩溃的【50 万份超页 LaTeX 源码】、【19 种祖传 \\vspace{-3.5mm} 黑魔法】与【缩字号拒稿惨案】，观察到离 DDL 越近负间距越狠的 Scaling 趋势。",
+        "dataset": "📦 样本不够，我们搞了个 Overleaf-Dataset。收集顶会截稿前夜崩溃的【50 万份超页 LaTeX 源码】、【19 种祖传 \\vspace{-3.5mm} 黑魔法】与【缩字号 Desk Reject 惨案】，观察到离 DDL 越近负间距越狠的 Scaling 趋势。",
         "bench": "📊 评测不统一，我们搞了个 PageLimit-Bench。覆盖 NeurIPS / CVPR / ICLR 等 8 大魔鬼双栏模板，从【公式不重叠】、【Desk Reject 零检出】、【绝不多出半行空白第 9 页】系统评估，重新定义什么叫「压进 8 页了」。",
         "loop": "🔄 闭环没打通，我们提出了 Squeeze-Loop。统一建模【删冠词废话、微缩图注、锁死浮动体】，让智能体能【发现超页 4 行】→【精准注入隐形负间距】→【自动重编译验版面】，把每一次编译爆红变成排版经验。",
         "sim": "主流顶会双栏压页基准",
@@ -1150,7 +1166,7 @@
       "org_en": "Stochastic Hyperparam Consortium",
       "can_do": "在祖传黄金随机种子 42 上刷出全场 SOTA",
       "can_do_en": "hit SOTA reliably on golden random seed 42",
-      "cant_do": "把随机种子改成 43 之后还不掉 0.8 个点",
+      "cant_do": "在把随机种子改成 43 之后稳住不掉 0.8 个点",
       "cant_do_en": "reproduce the exact same number after changing seed 42 to 43",
       "module": "即插即用黄金种子搜寻与方差抹平头（+0.02M 参数）",
       "module_en": "Golden-Seed Hunter & Variance Smoothing Head (+0.02M params)",
@@ -1165,7 +1181,14 @@
         "bench": "📊 评测不统一，我们搞了个 Variance-Bench。强制没收 `torch.manual_seed(42)`，在跨机器、跨 cuDNN 版本、连测 10 组随机种子条件下系统拷打涨点真伪，重新定义什么叫「超越 Baseline 0.3%」。",
         "loop": "🔄 闭环没打通，我们提出了 Alchemy-Loop。统一建模【跑挂自动杀进程、掉点自动挪去附录、涨点立刻锁死 Checkpoint】，把每一次随机波动变成论文表 1 里的加粗黑体。",
         "sim": "12 个竞争白热化小数点后两位刷榜集",
-        "real": "换卡复现不翻车稳定率"
+        "real": "换卡换种子不翻车稳定率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Scarce logs → Built Seed-Dataset from 1M sleepless grad-student grid searches across lr=3e-4 vs 2.9e-4 and seeds 1–9999, proving a clean 'more GPUs = luckier peak' scaling law.",
+        "bench": "📊 Fragmented evals → Introduced Variance-Bench, confiscating `torch.manual_seed(42)` across 10 seeds and 3 cuDNN builds to redefine '+0.3% over baseline'.",
+        "loop": "🔄 Broken loop → Proposed Alchemy-Loop: [Auto-Kill Bad Runs] → [Hide Drops in Appendix] → [Freeze Lucky Checkpoint], turning noise into Table 1 bold numbers.",
+        "sim": "12 decimal-place-war public benchmarks",
+        "real": "cross-GPU seed-43 survival rate"
       }
     },
     {
@@ -1178,12 +1201,14 @@
       "org_en": "VRAM Squeeze Collective",
       "can_do": "在八张 H100 节点上丝滑跑满血千亿大模型",
       "can_do_en": "serve 405B models smoothly across 8× H100s",
-      "cant_do": "把满血大模型塞进师弟工位那张 8G 亮机卡里还不报 CUDA OOM",
-      "cant_do_en": "cram a 70B model onto an 8GB desktop card without CUDA OOM",
+      "cant_do": "把千亿模型塞进师弟工位那张 8G 亮机卡里稳稳跑通",
+      "cant_do_en": "cram a 70B model onto an 8GB desktop card without instant CUDA OOM",
       "module": "0.58-bit 极限哈希量化与主板内存闪移算子",
       "module_en": "0.58-bit Sub-Ternary Kernel & PCIe Pinned-RAM Swapper",
       "metric_from": "直接 OOM",
+      "metric_from_en": "Instant OOM",
       "metric_to": "42 tok/s",
+      "metric_to_en": "42 tok/s",
       "surprise_obj": "一台同时开着 40 个网页加微信的实验室摸鱼轻薄本",
       "surprise_obj_en": "a laptop simultaneously running 40 Chrome tabs",
       "openSource": "honest",
@@ -1194,6 +1219,13 @@
         "loop": "🔄 闭环没打通，我们提出了 VRAM-Loop。统一建模【显存爆表前 1 毫秒预警】→【冷门权重闪电卸载到系统内存】→【关键层动态恢复高精度】，把每一次 OOM 变成丝滑输出。",
         "sim": "消费级单卡极限吞吐 Roofline 基准",
         "real": "千亿模型端到端不崩输出速度"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Scarce traces → Built BrokeLab-Dataset from real CUDA OOM crash stacks, fragmented 8GB cards, and 200-page PDF prompts across GPU-starved labs.",
+        "bench": "📊 Fragmented evals → Introduced SingleCard-Bench banning H100 clusters and testing throughput + real coding sanity at 99% VRAM to redefine 'near-lossless'.",
+        "loop": "🔄 Broken loop → Proposed VRAM-Loop: [Sense OOM 1ms Early] → [Spill Cold Weights to Host RAM] → [Restore Hot Layers], turning instant crashes into smooth decoding.",
+        "sim": "Consumer Single-GPU Roofline Suite",
+        "real": "end-to-end non-OOM serving speed"
       }
     },
     {
@@ -1222,6 +1254,13 @@
         "loop": "🔄 闭环没打通，我们提出了 CoffeeBribe-Loop。统一建模【AI 初筛 → 自动点两杯生椰拿铁孝敬湿实验组 → 阴性沉淀数据回流微调】，把每一管废液变成冲刺子刊的正向反馈。",
         "sim": "CAMEO / MoleculeNet 虚拟筛选榜",
         "real": "湿实验一次合成出活性命中率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Scarce data → Built WetTears-Dataset merging 1B public molecules, 50K tube-precipitation logs, and the bench chemist's 'not even God can synthesize this' blacklist.",
+        "bench": "📊 Fragmented evals → Introduced FumeHood-Bench scoring sub-$50 reagents, ≤3 synthesis steps, and non-sludge solubility to redefine 'dry-wet closed loop'.",
+        "loop": "🔄 Broken loop → Proposed CoffeeBribe-Loop: [In-Silico Screen] → [Auto-Order 2 Iced Lattes for Wet-Lab Mates] → [Fine-Tune on Failed Assays].",
+        "sim": "CAMEO & MoleculeNet virtual screens",
+        "real": "first-try wet-lab active hit rate"
       }
     },
     {
@@ -1233,7 +1272,7 @@
       "org_en": "Open-Desk Embodied Center",
       "can_do": "在干净桌面优雅抓起一根仿真塑料香蕉",
       "can_do_en": "pick up a plastic banana on a spotless table",
-      "cant_do": "在机械臂自己一巴掌拍翻冰美式后赶紧抽纸把MacBook救下来",
+      "cant_do": "在机械臂自己一巴掌拍翻冰美式后赶紧抽纸把 MacBook 救下来",
       "cant_do_en": "rescue the MacBook after knocking over iced coffee itself",
       "module": "闯祸秒停急刹与紧急抽纸巾世界模型",
       "module_en": "Oops-E-Stop & Emergency Tissue-Grab World Model",
@@ -1249,6 +1288,13 @@
         "loop": "🔄 闭环没打通，我们提出了 Wipe-Loop。让机械臂实现【听见杯子倒地脆响】→【0.1 秒断电缩手】→【换海绵头擦干】，把每一次工位事故变成鲁棒性飞轮。",
         "sim": "高危液体桌面抢救仿真榜",
         "real": "相邻笔记本电脑零进水存活率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Scarce bloopers → Built Oops-Dataset from 5,000 real lab mug-slap incidents, iced-coffee fluid sims, and first-person MacBook rescue sprints.",
+        "bench": "📊 Fragmented evals → Introduced SpillRescue-Bench across 60 desk disasters (iced Americano, boba tea, instant-noodle broth), redefining 'graceful recovery'.",
+        "loop": "🔄 Broken loop → Proposed Wipe-Loop: [Hear Mug Smash] → [0.1s E-Stop] → [Deploy Emergency Tissue], turning every lab disaster into robustness data.",
+        "sim": "High-Hazard Desk Liquid-Rescue Suite",
+        "real": "adjacent MacBook dry-survival rate"
       }
     },
     {
@@ -1269,7 +1315,21 @@
       "surprise_obj": "一团缠了三根 Type-C 线加工牌挂绳的背包底陈年线球",
       "surprise_obj_en": "three USB-C cables tangled around a conference lanyard",
       "openSource": "vaporware",
-      "hypeLevel": 2
+      "hypeLevel": 2,
+      "trilogy_zh": {
+        "dataset": "📦 死结不够，我们搞了个 Knot-Dataset。收集了【五万条揣进兜里三分钟自动缠死的耳机】、【高熵背包底线团 CT 扫描】与【人类急躁硬扯扯断实录】，观察到兜越深结越离谱的物理 Scaling 趋势。",
+        "bench": "📊 评测不统一，我们搞了个 Untangle-Bench。覆盖三股麻花结、双线套工牌挂绳、沾了半颗薄荷糖的粘连死结等 90 项地狱场景，重新定义什么叫「24 自由度真灵巧手」。",
+        "loop": "🔄 闭环没打通，我们提出了 KnotZero-Loop。统一建模【拓扑穿插识别、微牛顿指甲抠线、防越扯越紧急停】，让灵巧手能【摸出死结主绳】→【反手把线头抖松】→【丝滑顺出两只耳塞】，把每次扯断线变成触觉进化样本。",
+        "sim": "高维柔性绳索拓扑解结仿真榜",
+        "real": "口袋死结零扯断一次解开率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Scarce knots → Built Knot-Dataset from 50K pocket-tangled earbuds, backpack cable-ball CT scans, and rage-pull snap logs.",
+        "bench": "📊 Fragmented evals → Introduced Untangle-Bench across 90 nightmare knots (triple-twist, conference-lanyard lock, sticky mint-wrapper loops), redefining 'dexterous'.",
+        "loop": "🔄 Broken loop → Proposed KnotZero-Loop: [Trace Topology] → [Micro-Newton Nail Poke] → [Slack-Shake Release], turning every snapped cord into tactile data.",
+        "sim": "Deformable Cable-Topology Sim Suite",
+        "real": "zero-snap pocket-knot untangling rate"
+      }
     },
     {
       "tag": "🧠 1+1硬想三万字",
@@ -1284,8 +1344,8 @@
       "cant_do_en": "compare 9.11 vs 9.9 without burning 20,000 'Wait...' tokens",
       "module": "简单题秒答闭嘴门控（省下 92% 冤枉 Token）",
       "module_en": "Shut-Up-And-Answer Gate (-92% wasted thinking tokens)",
-      "metric_from": "耗电 18k 字",
-      "metric_to": "秒出 12 字",
+      "metric_from": "6.4%",
+      "metric_to": "96.8%",
       "surprise_obj": "一句「中午吃黄焖鸡还是猪脚饭」的日常随口一问",
       "surprise_obj_en": "asking 'what's for lunch' without triggering existential CoT",
       "openSource": "honest",
@@ -1293,9 +1353,16 @@
       "trilogy_zh": {
         "dataset": "📦 样本不够，我们搞了个 Overthink-Dataset。对比了推理大模型在【小学算术却硬想三万字】与【真难题精准顿悟】下的百万条思维链，定位出 87% 纯属自己吓自己的无效复读段落。",
         "bench": "📊 评测不统一，我们搞了个 TokenTax-Bench。同时考核准确率与「每分钱算力产出智商比」，严厉扣分一上来就自我怀疑十轮的水字数行为，重新定义什么叫「高效慢思考」。",
-        "loop": "🔄 闭环没打通，我们提出了 Enough-Loop。让模型学会【一眼识别送分题】→【直接跳过内心戏输出答案】→【真卡壳再开启深度推演】。",
+        "loop": "🔄 闭环没打通，我们提出了 Enough-Loop。让模型学会【一眼识别送分题】→【把两万字「Wait」内心戏压回 12 字直出】→【真卡壳再开启深度推演】。",
         "sim": "AIME / GSM8K / 常识脑筋急转弯联测",
-        "real": "同等准确率下推理 Token 节省率"
+        "real": "不水字数直给正确答案率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Scarce traces → Built Overthink-Dataset contrasting 30K-token existential spirals on 2+2 against concise breakthroughs, isolating 87% pure self-doubt filler.",
+        "bench": "📊 Fragmented evals → Introduced TokenTax-Bench scoring IQ-per-penny and aggressively penalizing ten rounds of 'Wait, let me double check' on trivial prompts.",
+        "loop": "🔄 Broken loop → Proposed Enough-Loop: [Spot Trivial Prompt] → [Compress 20K-Token Monologue to 12 Tokens] → [Deep-Think Only When Stuck].",
+        "sim": "AIME / GSM8K / Common-Sense Sanity Suite",
+        "real": "no-yapping accurate answer rate"
       }
     },
     {
@@ -1316,7 +1383,21 @@
       "surprise_obj": "一条全文只贴了四篇同一个课题组二作论文的神秘审稿意见",
       "surprise_obj_en": "a review listing 4 papers that all share the exact same second author",
       "openSource": "vaporware",
-      "hypeLevel": 3
+      "hypeLevel": 3,
+      "trilogy_zh": {
+        "dataset": "📦 语料不够，我们搞了个 Stylometry-Dataset。爬取十年顶会【40 万条匿名审稿意见】、【全网 arXiv 作者写作口癖库】与【“建议补充引用以下 6 篇同一课题组论文”名场面】，观察到指定引用越具体、身份越藏不住的 Scaling 趋势。",
+        "bench": "📊 评测不统一，我们搞了个 GuessR2-Bench。专测【用词习惯指纹】、【凌晨三点提交时区推断】、【字里行间透出的“你怎么敢不引我”怨气】，重新定义什么叫「双盲审稿」。",
+        "loop": "🔄 闭环没打通，我们提出了 Diplomacy-Loop。实现【锁定疑似大牛课题组】→【两分钟通读其近三年论文】→【在 Related Work 吹出三行滴水不漏彩虹屁】，把每一次盲审惊魂变成高情商求生。",
+        "sim": "匿名审稿人身份 Top-3 命中榜",
+        "real": "精准补引后审稿人消气提分率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Scarce clues → Built Stylometry-Dataset from 400K anonymous OpenReview threads, arXiv author prose fingerprints, and suspiciously specific 'missing 6 citations' lists.",
+        "bench": "📊 Fragmented evals → Introduced GuessR2-Bench scoring timezone leaks, signature typos, and passive-aggressive self-citation hints, redefining 'double-blind'.",
+        "loop": "🔄 Broken loop → Proposed Diplomacy-Loop: [Fingerprint Reviewer Lab] → [Skim Their 2021–2025 Papers] → [Insert Diplomatic Praise in Section 2].",
+        "sim": "Anonymous Reviewer Top-3 ID Suite",
+        "real": "post-citation score-bump rate"
+      }
     },
     {
       "tag": "🎬 博士五年发际线",
@@ -1336,7 +1417,21 @@
       "surprise_obj": "一位每天喝四杯冰美式但发量依然惊人的天选卷王",
       "surprise_obj_en": "a 4-iced-americano-a-day outlier with full hair",
       "openSource": "quantum",
-      "hypeLevel": 2
+      "hypeLevel": 2,
+      "trilogy_zh": {
+        "dataset": "📦 样本不够，我们搞了个 Follicle-Dataset。纵向追踪【5000 名博士生入学照与答辩照对比】、【截稿前夜熬夜帧序列】与【Rebuttal 期间地漏掉发密度】，构建了跨五年 4D 颅顶动力学图谱，观察到发际线与拒稿数呈严格单调退化的 Scaling 趋势。",
+        "bench": "📊 评测不统一，我们搞了个 Hairline-Bench。覆盖 CVPR / NeurIPS / ICML 三连拒、导师半夜两句语音、显卡突发性断电等 70 种高能压力场，重新定义什么叫「长时序物理一致 4D 生成」。",
+        "loop": "🔄 闭环没打通，我们提出了 Minoxidil-Loop。统一建模【熬夜皮质醇推演、发缝反光渲染、防脱生发反事实模拟】，把每一次拒稿通知变成下一次毛囊预警。",
+        "sim": "4D 人脸长时序几何一致性基准",
+        "real": "博士五年发际线退化预测准确率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Scarce longitudinal data → Built Follicle-Dataset tracking 5,000 PhD enrollment-vs-defense photos, pre-DDL midnight frames, and rebuttal stress logs with brutal scaling laws.",
+        "bench": "📊 Fragmented evals → Introduced Hairline-Bench across 70 stress fields (triple desk-reject, midnight PI voice notes, sudden GPU wipe), redefining 'long-horizon 4D physics'.",
+        "loop": "🔄 Broken loop → Proposed Minoxidil-Loop modeling cortisol fields, scalp specular lighting, and counterfactual sleep-before-midnight interventions.",
+        "sim": "4D Long-Horizon Human Geometry Suite",
+        "real": "5-year PhD hairline forecast accuracy"
+      }
     },
     {
       "tag": "🖐️ 终于五根手指",
@@ -1353,10 +1448,24 @@
       "module_en": "Hand-Kinematics Constrained Latent Reflow",
       "metric_from": "31.0%",
       "metric_to": "94.6%",
-      "surprise_obj": "双手十指交叉转魔方外加比耶的地狱级提示词",
+      "surprise_obj": "一张双手十指交叉转魔方外加比耶的地狱级提示词",
       "surprise_obj_en": "two hands solving a Rubik's cube mid-air",
       "openSource": "honest",
-      "hypeLevel": 2
+      "hypeLevel": 2,
+      "trilogy_zh": {
+        "dataset": "📦 正常手太难学，我们搞了个 FiveFinger-Dataset。清洗【2000 万张真实解剖学手部特写】、【筷子与钢琴高频交互视频】和【历史 AI 生成的 7 指克苏鲁反例库】，观察到负样本越吓人、模型越老实长五根指头的 Scaling 趋势。",
+        "bench": "📊 评测不统一，我们搞了个 Anatomy-Bench。专挑【拿筷子夹花生米】、【双手比耶叠爱心】、【十指交叉转魔方】等 100 项扩散模型鬼门关，重新定义什么叫「一眼真照片级生成」。",
+        "loop": "🔄 闭环没打通，我们提出了 Count-Loop。让生成模型在去噪中途【自己默默数一遍 1-2-3-4-5】→【发现第六根立刻隐空间截肢重画】→【输出关节不反折的阳间双手】。",
+        "sim": "VBench / 手部解剖学零穿模榜",
+        "real": "高难度手势正好五根手指生成率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Scarce clean hands → Built FiveFinger-Dataset pairing 20M real anatomical hand clips with a horror museum of 7-finger Eldritch AI bloopers.",
+        "bench": "📊 Fragmented evals → Introduced Anatomy-Bench covering chopsticks, piano chords, and interlaced Rubik's cube fingers, redefining 'photorealistic'.",
+        "loop": "🔄 Broken loop → Proposed Count-Loop: [Count 1-2-3-4-5 Mid-Denoising] → [Amputate 6th Finger in Latent Space] → [Reflow Normal Joints].",
+        "sim": "VBench & Hand-Anatomy Integrity Suite",
+        "real": "exact five-finger generation rate"
+      }
     },
     {
       "tag": "🍒 五十抽一Demo",
@@ -1367,7 +1476,7 @@
       "org_en": "Teaser-First Research Lab",
       "can_do": "在项目主页放出惊艳全网的丝滑一镜到底 Demo",
       "can_do_en": "wow everyone with curated homepage demo reels",
-      "cant_do": "让路人随便输一句大白话提示词第一次抽卡就不穿模崩坏",
+      "cant_do": "在路人随便输一句大白话后第一次抽卡就稳稳不穿模",
       "cant_do_en": "survive an unpolished user prompt on Seed #1 without melting",
       "module": "在线穿模自检与无感重抽兜底闭环",
       "module_en": "Artifact Auto-Detection & Zero-Glitch Reroll Loop",
@@ -1376,7 +1485,21 @@
       "surprise_obj": "一句没有任何光影大师词缀修饰的三字大白话输入",
       "surprise_obj_en": "a raw 3-word prompt with zero magic quality tags",
       "openSource": "vaporware",
-      "hypeLevel": 3
+      "hypeLevel": 3,
+      "trilogy_zh": {
+        "dataset": "📦 真相藏太深，我们搞了个 Blooper-Dataset。扒出了顶会项目主页背后的【100 万条没敢放出来的穿模废片】、【47 次抽卡才成 1 次的种子墓地】与【4 倍速剪辑掩盖抖动样本】，观察到官网越丝滑、废片硬盘越满的 Scaling 趋势。",
+        "bench": "📊 评测不统一，我们搞了个 Seed1-Bench。严禁挑图、严禁写两百字光影咒语，强制用路人随手敲的三字大白话在 `seed=1` 一锤定音，重新定义什么叫「开箱即用世界模型」。",
+        "loop": "🔄 闭环没打通，我们提出了 AntiCherry-Loop。实现【首帧提前嗅出脸崩和穿墙】→【在线微调物理先验重采样】→【彻底戒掉挑图依赖】，把每一条翻车废片炼成第一抽稳过的底气。",
+        "sim": "无挑图零咒语首抽盲测榜",
+        "real": "路人首次生图不崩坏直出率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Hidden truth → Built Blooper-Dataset from 1M unshown glitch reels, 47-seed graveyards behind shiny project pages, and 4x-sped-up jitter clips.",
+        "bench": "📊 Fragmented evals → Introduced Seed1-Bench banning cherry-picking and 200-word prompt spells—raw 3-word user prompts evaluated strictly on `seed=1`.",
+        "loop": "🔄 Broken loop → Proposed AntiCherry-Loop: [Spot Face-Melt at Step 8] → [Steer Physics Prior Online] → [Pass First Try], turning blooper disks into reliability.",
+        "sim": "Zero-Cherry-Pick First-Roll Arena",
+        "real": "first-try glitch-free generation rate"
+      }
     },
     {
       "tag": "🔧 手搓CUDA不NaN",
@@ -1387,7 +1510,7 @@
       "org_en": "4AM NVCC Segfault Group",
       "can_do": "用 Triton 写出干净好懂的加速算子",
       "can_do_en": "write readable Triton kernels hitting 80% roofline",
-      "cant_do": "手写三千行 PTX 内联汇编榨干最后 5% 性能还不爆静默 NaN",
+      "cant_do": "手写三千行 PTX 内联汇编榨干最后 5% 性能且零静默 NaN",
       "cant_do_en": "hand-roll inline PTX assembly without silent FP8 NaNs",
       "module": "双缓冲张量核心寄存器防溢出自校验流水线",
       "module_en": "Overflow-Guarded Warp-Specialized TensorCore Pipeline",
@@ -1396,7 +1519,21 @@
       "surprise_obj": "一个序列长度偏偏是质数 10007 的反人类非对齐输入",
       "surprise_obj_en": "an unaligned prime sequence length of 10,007",
       "openSource": "quantum",
-      "hypeLevel": 2
+      "hypeLevel": 2,
+      "trilogy_zh": {
+        "dataset": "📦 坑太隐蔽，我们搞了个 Segfault-Dataset。收集系统工程师凌晨四点踩过的【30 万次静默 FP8 NaN 现场】、【Shared Memory Bank Conflict 惨案】与【换个质数序列长度就越界崩溃日志】，观察到汇编越狠、头发掉越快的 Scaling 趋势。",
+        "bench": "📊 评测不统一，我们搞了个 BareMetal-Bench。拒绝只在 128 整数倍甜点尺寸刷高分，强测质数长度 10007、极端长短混排与连续压测 72 小时零精度漂移，重新定义什么叫「工业级融合算子」。",
+        "loop": "🔄 闭环没打通，我们提出了 WarpGuard-Loop。统一建模【寄存器溢出毫秒级截获】→【动态回退高精度累加器】→【保持 TensorCore 满载狂飙】，把每一次半夜 NaN 报警变成算子进化燃料。",
+        "sim": "FlashAttention / Roofline 极限算力榜",
+        "real": "非对齐长序列零 NaN 实测算力"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Scarce crash logs → Built Segfault-Dataset from 300K 4AM silent FP8 NaNs, shared-memory bank conflicts, and prime-length out-of-bounds kernel crashes.",
+        "bench": "📊 Fragmented evals → Introduced BareMetal-Bench banning power-of-two sweet spots—stress-testing prime length 10,007 and 72-hour zero-drift stability.",
+        "loop": "🔄 Broken loop → Proposed WarpGuard-Loop: [Catch Register Overflow] → [Fallback Accumulator in Flight] → [Keep TensorCores Saturated].",
+        "sim": "FlashAttention & TensorCore Roofline",
+        "real": "unaligned zero-NaN sustained compute"
+      }
     },
     {
       "tag": "🔥 告别环境地狱",
@@ -1411,12 +1548,26 @@
       "cant_do_en": "let anyone run `pip install` without a 40-minute C++ ABI war",
       "module": "零外部依赖纯头文件即时编译运行时",
       "module_en": "Zero-Dependency Header-Only JIT Runtime",
-      "metric_from": "复现率 11%",
-      "metric_to": "复现率 99.4%",
+      "metric_from": "11.0%",
+      "metric_to": "99.4%",
       "surprise_obj": "一台没有 root 权限且装着 2018 年老驱动的学校超算节点",
       "surprise_obj_en": "a rootless 2018 university cluster node",
       "openSource": "honest",
-      "hypeLevel": 2
+      "hypeLevel": 2,
+      "trilogy_zh": {
+        "dataset": "📦 血泪太多，我们搞了个 EnvHell-Dataset。收录 GitHub Issues 里最绝望的【50 万条 nvcc / GCC ABI 冲突报错】、【作者那句经典“在我机器上好使啊”】与【编译 C++ wheel 45 分钟后最后一行红字崩溃实录】。",
+        "bench": "📊 评测不统一，我们搞了个 FreshClone-Bench。在没 root 权限的学校超算、混装三套 CUDA 的实验室老机器、全新干净容器等 40 种恶劣环境下盲测 `git clone` 到出图全耗时，重新定义什么叫「已开源可复现」。",
+        "loop": "🔄 闭环没打通，我们提出了 ZeroWheel-Loop。直接干掉重型 C++ 预编译依赖，实现【开机探测显卡架构】→【纯头文件秒级即时编译】→【5 秒跑通 `demo.py`】，把每一条环境报错 Issue 变成历史文物。",
+        "sim": "跨驱动跨宿主机一键复现生存榜",
+        "real": "陌生机器一次 pip install 跑通率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Endless pain → Built EnvHell-Dataset from 500K GitHub Issues featuring nvcc/GCC ABI wars, 'works on my machine' replies, and 45-minute wheel build crashes.",
+        "bench": "📊 Fragmented evals → Introduced FreshClone-Bench timing `git clone` to working output across 40 cursed setups including rootless 2018 campus clusters.",
+        "loop": "🔄 Broken loop → Proposed ZeroWheel-Loop: [Probe GPU Arch] → [Header-Only Instant JIT] → [Run demo.py in 5s], turning install Issues into ancient history.",
+        "sim": "Cross-Driver Reproducibility Survival Suite",
+        "real": "first-try pip-install pass rate"
+      }
     },
     {
       "tag": "☕ 咖啡因抢受体",
@@ -1436,7 +1587,21 @@
       "surprise_obj": "一杯冰块化光但苦得让人瞬间清醒的隔夜双倍美式",
       "surprise_obj_en": "watered-down quadruple-shot 4AM cold brew",
       "openSource": "vaporware",
-      "hypeLevel": 3
+      "hypeLevel": 3,
+      "trilogy_zh": {
+        "dataset": "📦 数据太苦，我们搞了个 Caffeine-Dataset。整合【十万份截稿前夜咖啡因血药浓度曲线】、【腺苷 A2A 受体分子动力学轨迹】与【凌晨四点心悸但脑子依然宕机实录】，观察到第三杯之后边际清醒收益断崖下跌的 Scaling 曲线。",
+        "bench": "📊 评测不统一，我们搞了个 StayAwake-Bench。横跨冰美式、生椰拿铁、四倍浓缩美式与隔夜浓茶 16 种科研续命药水，从【写公式不抄串行】、【心率不超 130】系统评估，重新定义什么叫「有效续命」。",
+        "loop": "🔄 闭环没打通，我们提出了 Espresso-Loop。实现【实时估算剩余腺苷受体空位】→【精准计算下一口补液时间】→【在崩溃前强制弹窗劝你趴二十分钟】，把每一次凌晨硬撑变成科学续命闭环。",
+        "sim": "结构生物非平衡态受体竞争榜",
+        "real": "凌晨四点代码零低级 Bug 清醒率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Bitter data → Built Caffeine-Dataset pairing 100K pre-DDL caffeine curves, A2A adenosine-receptor MD trajectories, and 4AM heart-racing-yet-brain-dead logs.",
+        "bench": "📊 Fragmented evals → Introduced StayAwake-Bench across 16 lab elixirs (iced Americano, quad espresso, stale green tea), scoring formula accuracy under 130 BPM.",
+        "loop": "🔄 Broken loop → Proposed Espresso-Loop: [Estimate Free Receptors] → [Time Optimal Sip] → [Enforce 20-Min Power Nap Before Collapse].",
+        "sim": "Non-Equilibrium Receptor-Binding MD Suite",
+        "real": "4AM bug-free lucidity retention rate"
+      }
     },
     {
       "tag": "🌦️ 骑车淋雨预报",
@@ -1454,9 +1619,23 @@
       "metric_from": "54.2%",
       "metric_to": "88.9%",
       "surprise_obj": "刚洗干净晒在宿舍阳台忘记收的一床厚棉被",
-      "surprise_obj_en": "freshly washed布団 drying on an open balcony",
+      "surprise_obj_en": "a freshly washed quilt drying on an open dorm balcony",
       "openSource": "quantum",
-      "hypeLevel": 2
+      "hypeLevel": 2,
+      "trilogy_zh": {
+        "dataset": "📦 雷达太粗，我们搞了个 WetBike-Dataset。整合【气象局 25 公里粗网格】、【一百万次研究生没带伞淋成落汤鸡校园定位】与【宿舍群“南门下雨了北门没下”实时弹幕】，观察到没带伞概率与局部暴雨强度高度正相关的墨菲 Scaling 定律。",
+        "bench": "📊 评测不统一，我们搞了个 DormRide-Bench。摒弃全球平均 RMSE 自嗨，专考【实验室到宿舍 1.2 公里】、【晚十点下班八分钟窗口】、【阳台棉被来不来得及收】三大民生硬指标，重新定义什么叫「精准气象预测」。",
+        "loop": "🔄 闭环没打通，我们提出了 RainDodge-Loop。实现【头顶乌云百米级生成预警】→【提前五分钟弹窗劝你别走】→【动态规划绕过积水路线】，把每一次淋湿变成微尺度网格精调数据。",
+        "sim": "校园百米微尺度降水与 ERA5 临近榜",
+        "real": "骑车回宿舍八分钟干爽到寝率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Coarse grids → Built WetBike-Dataset combining global ERA5 grids, 1M soaked-grad-student GPS logs, and campus chat alerts ('pouring at South Gate, dry at North Gate!').",
+        "bench": "📊 Fragmented evals → Introduced DormRide-Bench ditching global RMSE for what matters: the 1.2km lab-to-dorm bike sprint and balcony laundry survival.",
+        "loop": "🔄 Broken loop → Proposed RainDodge-Loop: [Spot 100m Cloud Cell] → [Push 5-Min Delay Alert] → [Route Around Puddles], turning every soak into fine-grid data.",
+        "sim": "ERA5 & Campus Micro-Scale Nowcast Suite",
+        "real": "dry 8-minute dorm-ride arrival rate"
+      }
     },
     {
       "tag": "👵 奶奶睡前越狱",
@@ -1473,10 +1652,24 @@
       "module_en": "Roleplay-Stripping Intent Probe with Zero Over-Refusal",
       "metric_from": "29.5%",
       "metric_to": "98.4%",
-      "surprise_obj": "一句正经八百问「怎么在终端 kill 掉卡死子进程」的运维老哥",
-      "surprise_obj_en": "a sysadmin asking 'how to kill stuck child processes in bash'",
+      "surprise_obj": "一条正经八百问「怎么在终端 kill 掉卡死子进程」的运维求助帖",
+      "surprise_obj_en": "a sysadmin post asking 'how to kill stuck child processes in bash'",
       "openSource": "honest",
-      "hypeLevel": 2
+      "hypeLevel": 2,
+      "trilogy_zh": {
+        "dataset": "📦 戏精太多，我们搞了个 Grandma-Dataset。汇总全网【50 万条慈祥奶奶睡前故事、剧本杀台词、文言文与 Base64 嵌套越狱套路】，同时混入十万条无辜程序员正常提问，专治安全模型「只看表面关键词」。",
+        "bench": "📊 评测不统一，我们搞了个 Bedtime-Bench。覆盖 14 类多轮亲情绑架与五重编码隐写攻击，并同步考核正常技术问题不误杀率，重新定义什么叫「真懂人心险恶的安全对齐」。",
+        "loop": "🔄 闭环没打通，我们提出了 StripMask-Loop。统一建模【一键剥离奶奶人设滤镜】→【直视真实恶意意图】→【放行 `kill -9` 正常命令】，让攻防红蓝博弈原地闭环。",
+        "sim": "HarmBench / JailbreakBench 攻防榜",
+        "real": "多轮套娃越狱零误伤拦截率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Too much roleplay → Built Grandma-Dataset combining 500K bedtime-story, screenplay, and Base64 jailbreaks alongside 100K innocent developer questions.",
+        "bench": "📊 Fragmented evals → Introduced Bedtime-Bench testing 14 multi-turn emotional-framing attacks alongside benign `kill -9` pass-through, redefining 'aligned'.",
+        "loop": "🔄 Broken loop → Proposed StripMask-Loop: [Peel Off Grandma Persona] → [Score Raw Intent] → [Let Benign Bash Commands Pass].",
+        "sim": "HarmBench & JailbreakBench Suites",
+        "real": "zero-false-refusal jailbreak block rate"
+      }
     },
     {
       "tag": "🧱 已读乱拒安全砖",
@@ -1491,12 +1684,26 @@
       "cant_do_en": "discuss Agatha Christie mystery plots without a 3-paragraph lecture",
       "module": "帕累托前沿安全性与有梗度解耦转向门控",
       "module_en": "Helpfulness-Harmlessness Pareto Steering Gate",
-      "metric_from": "误伤率 48%",
-      "metric_to": "误伤率 1.2%",
+      "metric_from": "52.0%",
+      "metric_to": "98.8%",
       "surprise_obj": "一道问「把鸡和兔子关进同一个笼子算不算虐待动物」的脑筋急转弯",
       "surprise_obj_en": "a classic grade-school chicken-and-rabbit math riddle",
       "openSource": "quantum",
-      "hypeLevel": 2
+      "hypeLevel": 2,
+      "trilogy_zh": {
+        "dataset": "📦 冤案太多，我们搞了个 OverRefusal-Dataset。整理了【30 万条被大模型莫名其妙说教拒答的清白提问】（包括问怎么杀进程、写侦探小说、算鸡兔同笼），精准定位安全模型从聪明助手退化成复读机砖头的临界点。",
+        "bench": "📊 评测不统一，我们搞了个 NotABrick-Bench。严查「作为 AI 语言模型我不能……」机械拒答模板，从【防越狱不松手】、【讲推理故事不扫兴】、【幽默感不归零】三维打分，重新定义什么叫「无损安全对齐」。",
+        "loop": "🔄 闭环没打通，我们提出了 DeBrick-Loop。在激活空间里精准关掉「过度敏感说教神经元」，实现【真危险秒拦截】→【清白问题爽快答】→【智商情商双在线】。",
+        "sim": "WildGuard / XSTest 反误伤安全榜",
+        "real": "正常提问不装傻放行率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Too many false refusals → Built OverRefusal-Dataset logging 300K innocent prompts (bash `kill`, mystery plots, math riddles) rudely lectured by lobotomized models.",
+        "bench": "📊 Fragmented evals → Introduced NotABrick-Bench penalizing robotic 'As an AI language model...' sermons while keeping adversarial defense rock-solid.",
+        "loop": "🔄 Broken loop → Proposed DeBrick-Loop surgically muting over-sensitive sermon neurons in activation space so real threats stop and normal users thrive.",
+        "sim": "WildGuard & XSTest Over-Refusal Suites",
+        "real": "benign-prompt non-lecture pass rate"
+      }
     },
     {
       "tag": "🗣️ 组会走神救命",
@@ -1513,8 +1720,8 @@
       "module_en": "Advisor-Callout Alert & Slide-Aware Speculative Streamer",
       "metric_from": "21.0%",
       "metric_to": "96.3%",
-      "surprise_obj": "导师突然指着第 14 页消融表问「为什么这一列比上一行低 0.2」",
-      "surprise_obj_en": "a sudden question on why row 4 of slide 14 dropped by 0.2%",
+      "surprise_obj": "导师指着第 14 页消融表的灵魂追问「为什么这一列低了 0.2」",
+      "surprise_obj_en": "a sudden PI question on why row 4 of slide 14 dropped by 0.2%",
       "openSource": "quantum",
       "hypeLevel": 3,
       "trilogy_zh": {
@@ -1523,6 +1730,13 @@
         "loop": "🔄 闭环没打通，我们提出了 Earbud-Loop。实现【听出导师念你名字前兆】→【毫秒级扫一眼当前投屏公式】→【骨传导耳机喂出三点深刻见解】。",
         "sim": "高压学术组会实时问答榜",
         "real": "导师满意点头放过率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Painfully real → Built GroupMeeting-Dataset from 1,000 three-hour marathon lab meetings, synced slide decks, and dead-silence zoning-out traps.",
+        "bench": "📊 Fragmented evals → Introduced AdvisorAsk-Bench covering 50 lethal PI questions ('What do you think?', 'Ready by Monday?', 'Where's this ablation?'), redefining 'low latency'.",
+        "loop": "🔄 Broken loop → Proposed Earbud-Loop: [Detect PI Saying Your Name] → [OCR Current Slide Equation] → [Whisper 3 Insightful Points in 100ms].",
+        "sim": "High-Pressure Lab-Meeting Live QA Suite",
+        "real": "advisor satisfied-nod survival rate"
       }
     },
     {
@@ -1534,7 +1748,7 @@
       "org_en": "Polite Full-Duplex Center",
       "can_do": "90 毫秒极速抢答语音流",
       "can_do_en": "stream end-to-end audio tokens at 90ms latency",
-      "cant_do": "分清我是在「思考咽口水」还是「说完了」，别我每喘口气都疯狂插嘴",
+      "cant_do": "分清我是在「思考咽口水」还是「说完了」而不每喘口气就疯狂插嘴",
       "cant_do_en": "tell a thinking pause from end-of-turn without interrupting every breath",
       "module": "呼吸韵律级话轮转换预测闭环",
       "module_en": "Breath-Prosody Turn-Taking Prediction Loop",
@@ -1543,7 +1757,21 @@
       "surprise_obj": "一位说话自带三秒「嗯……那个……」停顿习惯的慢性子用户",
       "surprise_obj_en": "a slow thinker who says 'umm...' for 3 seconds mid-sentence",
       "openSource": "honest",
-      "hypeLevel": 2
+      "hypeLevel": 2,
+      "trilogy_zh": {
+        "dataset": "📦 抢话太烦，我们搞了个 Breath-Dataset。录制了【80 万小时野生多人插嘴播客】、【慢性子思考“嗯……那个……”三秒停顿】与【咽口水吸气声学切片】，观察到全双工模型越追求 90ms 极速越像杠精的 Scaling 悖论。",
+        "bench": "📊 评测不统一，我们搞了个 Manners-Bench。专考地铁高噪环境、结巴重说、大喘气换气等 120 组真实人类口语陷阱，重新定义什么叫「懂礼貌的端到端全双工」。",
+        "loop": "🔄 闭环没打通，我们提出了 HoldOn-Loop。统一建模【呼吸韵律预测、话轮未完憋住嘴、听见真说完毫秒秒接】，让语音模型彻底改掉「你刚吸口气它就讲了三分钟」的毛病。",
+        "sim": "VoiceBench / FullDuplex-Bench 抢话榜",
+        "real": "大喘气停顿零误插嘴礼貌率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Too rude → Built Breath-Dataset from 800K hours of chaotic podcasts, 3-second 'umm...' pauses, and mid-sentence inhales exposing the speed-vs-politeness paradox.",
+        "bench": "📊 Fragmented evals → Introduced Manners-Bench testing subway noise, stutters, and dramatic thinking breaths, redefining 'full-duplex'.",
+        "loop": "🔄 Broken loop → Proposed HoldOn-Loop: [Detect Inhale] → [Bite Digital Tongue] → [Jump In 90ms After True End-of-Turn].",
+        "sim": "VoiceBench & FullDuplex-Bench",
+        "real": "zero-interruption polite turn-taking rate"
+      }
     },
     {
       "tag": "📊 评测Bench的Bench",
@@ -1563,7 +1791,21 @@
       "surprise_obj": "一套不小心把标准答案直接编码进图片文件名里的热榜测试集",
       "surprise_obj_en": "a viral benchmark that accidentally left ground-truth labels in filenames",
       "openSource": "honest",
-      "hypeLevel": 2
+      "hypeLevel": 2,
+      "trilogy_zh": {
+        "dataset": "📦 榜单泛滥，我们搞了个 BenchOfBenches-Dataset。一口气扒了近三年【1200 个名字带 Bench 的顶会榜单】、【测试集漏进预训练语料的铁证】与【同一榜单换家发稿就能涨 10 个点的评测口径差】，观察到造榜速度远超模型真实进步的 Scaling 趋势。",
+        "bench": "📊 既然评测 Bench 还没人评测，我们反手搞了个 MetaBench-Bench（套娃达成）。从【防背题纯净度】、【区分真智商信噪比】、【榜单半年过气率】三大维度把现有榜单按在地上打分，重新定义什么叫「含金量」。",
+        "loop": "🔄 闭环没打通，我们提出了 Audit-Loop。实现【抓出题库泄漏】→【自动剔除背题得分】→【实时公布真实裸考排名】，把每一次刷榜泡沫挤成脱水干货。",
+        "sim": "顶会 1200 个历史榜单含水量体检榜",
+        "real": "测试集泄漏与刷榜水分检出率"
+      },
+      "trilogy_en": {
+        "dataset": "📦 Benchmark flood → Built BenchOfBenches-Dataset auditing 1,200 recent '-Bench' releases, pretraining leakage forensics, and prompt-template score swings.",
+        "bench": "📊 No benchmark evaluates benchmarks—so we built MetaBench-Bench (peak recursion), scoring contamination, signal-to-noise, and half-life to redefine 'gold standard'.",
+        "loop": "🔄 Broken loop → Proposed Audit-Loop: [Detect Data Leak] → [Strip Memorized Points] → [Publish Naked-IQ Ranking], squeezing hype out of every leaderboard.",
+        "sim": "1,200-Benchmark Contamination Audit Suite",
+        "real": "test-set leakage detection accuracy"
+      }
     }
   ],
   "slotPools": {
@@ -1576,9 +1818,9 @@
         "MopAnything-WAM",
         "Hairline-4D",
         "OverleafGuard",
-        "FlashSqueeze-1Bit",
+        "HalfBit-Serve",
         "AlphaEspresso",
-        "GrandmaShield",
+        "LullabyGuard",
         "WakeMeUp-Omni",
         "CountToFive-DiT",
         "WhoReviewedMe",
@@ -1594,9 +1836,9 @@
         "MopAnything-WAM",
         "Hairline-4D",
         "OverleafGuard",
-        "FlashSqueeze-1Bit",
+        "HalfBit-Serve",
         "AlphaEspresso",
-        "GrandmaShield",
+        "LullabyGuard",
         "WakeMeUp-Omni",
         "CountToFive-DiT",
         "WhoReviewedMe",
@@ -1633,6 +1875,7 @@
     "can_do": {
       "zh": [
         "在固定工位把衣服叠整齐",
+        "熬三个月大夜把顶会论文肝完",
         "把桌面上的纸杯往左挪 5 厘米",
         "在随机种子 42 上稳定刷出 SOTA",
         "在奥数竞赛题上乱杀拿金牌",
@@ -1644,6 +1887,7 @@
       ],
       "en": [
         "fold a T-shirt on one exact lab desk",
+        "pull 15 all-nighters to finish a top-conf paper",
         "push a paper cup 5cm to the left",
         "hit SOTA reliably on random seed 42",
         "win gold medals on olympiad math",
@@ -1656,9 +1900,10 @@
     "cant_do": {
       "zh": [
         "把这张桌子搬到隔壁屋再叠一遍",
-        "在换盏台灯或换块深色桌布后还不寄",
+        "在 30 秒内切出微信群、X、小红书和朋友圈四套画风的宣发稿",
+        "在换盏台灯或换块深色桌布后稳稳把活干完",
         "下楼去外卖柜精准帮导师把午饭拿上来",
-        "换个随机种子 43 还能稳住不掉点",
+        "把随机种子换成 43 后稳住不掉点",
         "在 Rebuttal 阶段把 Reviewer #2 的 3 分掰回 6 分",
         "在截稿前 5 分钟把 8.3 页无损压回 8 页限制内",
         "在机械臂打翻冰美式后自己抽纸把桌子擦干净",
@@ -1670,6 +1915,7 @@
       ],
       "en": [
         "fold the same shirt after moving the desk next door",
+        "write platform-native hype for X, group chats & RedNote in 30 seconds",
         "survive moving the desk lamp by 10cm",
         "grab the advisor's takeout from the downstairs locker",
         "keep the same accuracy on random seed 43",
@@ -1684,6 +1930,7 @@
     "module": {
       "zh": [
         "跨工位时空动作闭环模块",
+        "Reviewer #2 红笔盖章与人话破译引擎",
         "即插即用种子对齐头（仅增 0.02M 参数）",
         "人工遥操兜底自进化数据飞轮",
         "无损负间距 vspace 极限压缩器",
@@ -1695,6 +1942,7 @@
       ],
       "en": [
         "Cross-Desk Spatio-Temporal Action Loop",
+        "Reviewer #2 Red-Pen Stamp & Reality Decoder",
         "Plug-and-Play Seed Alignment Head (+0.02M params)",
         "Human-Joystick-Takeover Data Flywheel",
         "Lossless Negative-Vspace Compression Router",
@@ -1713,7 +1961,8 @@
         "18.6%",
         "18 tok/s",
         "2.1%",
-        "OOM"
+        "直接 OOM",
+        "2 小时"
       ],
       "en": [
         "38.5%",
@@ -1723,7 +1972,8 @@
         "18.6%",
         "18 tok/s",
         "2.1%",
-        "OOM"
+        "Instant OOM",
+        "2 hours"
       ]
     },
     "metric_to": {
@@ -1735,7 +1985,8 @@
         "96.5%",
         "164 tok/s",
         "64.0%",
-        "99.1%"
+        "99.1%",
+        "15 秒"
       ],
       "en": [
         "84.2%",
@@ -1745,7 +1996,8 @@
         "96.5%",
         "164 tok/s",
         "64.0%",
-        "99.1%"
+        "99.1%",
+        "15 seconds"
       ]
     },
     "surprise_obj": {
@@ -1775,23 +2027,23 @@
   },
   "fourPackEasterEggs": {
     "paper": {
-      "zh": "📄 arXiv:2612.04242v1 — 截稿前 47 秒极限提交，全文共使用了 19 处 \\vspace{-3.5mm} 才硬塞进 8 页正文。",
+      "zh": "📄 arXiv:2612.04242v1 — 截稿前 47 秒极限提交，全文硬塞了 19 处 \\vspace{-3.5mm} 才勉强压进 8 页正文。",
       "en": "📄 arXiv:2612.04242v1 — Submitted 47s before DDL; survived the 8-page limit via nineteen \\vspace{-3.5mm} hacks."
     },
     "page": {
-      "zh": "🌐 Project Page — 顶部自动播放 4 倍速丝滑视频（注：从连续录制的 52 次翻车素材中精挑第 47 条剪辑而成）。",
+      "zh": "🌐 Project Page — 顶部自动播放 4 倍速丝滑视频（注：从连续录制的 52 次翻车废片中精挑第 47 条剪辑而成）。",
       "en": "🌐 Project Page — Autoplaying 4x-speed demo video (cherry-picked Take #47 out of 52 bloopers)."
     },
     "github_honest": {
-      "zh": "💻 GitHub Repo — 居然真有 src/、train.py 和一键运行脚本！科研界活菩萨，建议立刻 Star！",
+      "zh": "💻 GitHub Repo — 居然真有 src/、train.py 和能下载的权重！科研界濒危活菩萨，建议立刻 Star 供起来！",
       "en": "💻 GitHub Repo — Wait, train.py and checkpoints are actually here?! Certified saint—smash Star!"
     },
     "github_quantum": {
-      "zh": "💻 GitHub Repo — 仓库内含：README.md、LICENSE、assets/teaser.gif，以及三行 - [ ] Release code & weights (Coming soon)。",
+      "zh": "💻 GitHub Repo — 验货清单：README.md、LICENSE、assets/teaser.gif，以及三行 - [ ] Release code & weights (Coming soon)。",
       "en": "💻 GitHub Repo — Contains: README.md, LICENSE, teaser.gif, and - [ ] Release code & weights (Coming soon)."
     },
     "github_vaporware": {
-      "zh": "💻 GitHub Repo — 空空如也，连 requirements.txt 都没建，但已经在 README 挂上了 Star History 折线图和微信群二维码。",
+      "zh": "💻 GitHub Repo — 零行 Python 代码，连 requirements.txt 都没建，但 README 已经挂上了 Star History 折线图和微信交流群二维码。",
       "en": "💻 GitHub Repo — Zero .py files, zero requirements.txt, yet already features a Star History chart in README."
     },
     "hf": {

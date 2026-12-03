@@ -1,4 +1,4 @@
-/* BigBenchGen v3.2 — Platform-Native Voices, Truthful Self-Promo, Coherent Trilogies, Auto-Live BBI & Zero-Clip QR Poster */
+/* BigBenchGen v3.3 — Sharp Academic Satire, Platform-Native Voices, Full 24 Coherent Trilogies, Live BBI & 2x QR Poster */
 
 (() => {
   'use strict';
@@ -13,7 +13,7 @@
       star_repo: 'GitHub Star',
       hero_t1: '大 Bench 时代的',
       hero_t2: '万能公式',
-      hero_sub: '套公式就是快啊 —— 点卡片里的【高亮词槽】直接改字或摇梗，30 秒搞定微信群、X、小红书与朋友圈。',
+      hero_sub: '套公式就是快啊 —— 戳卡片里的【高亮词槽】改字或摇梗，30 秒体面群发 38 个学术群。',
       random_btn: '摇一篇顶会',
       meta_btn: '套娃宣发本网站',
       xray_btn: '🖊️ Reviewer #2 红笔批注',
@@ -49,7 +49,7 @@
       arxiv_title: '📡 八大学科赛道 BBI 分指排行（arXiv 实测）',
       emoji_title: '🚧 开源 README 高频 Emoji 与真实待办画饼池',
       pop_roll: '换个梗',
-      footer_tagline: '代码已 100% 真开源，更多冷门学科黑话近期 release',
+      footer_tagline: '代码已 100% 真开源，更多冷门方向黑话近期 release™',
       pr_link: '提交你领域的黑话 PR',
       expand_presets: '展开全部 24 套配方 ▾',
       collapse_presets: '收起配方 ▴',
@@ -86,7 +86,7 @@
       star_repo: 'GitHub Star',
       hero_t1: 'The Big-Bench Era ',
       hero_t2: 'Master Formula',
-      hero_sub: 'Click any [highlighted slot] inside the card to edit or roll a fresh lab cliché—native tone for every platform.',
+      hero_sub: 'Copy-paste speedrun — click any [highlighted slot] to edit or roll a lab cliché, then blast 38 group chats in 30s.',
       random_btn: 'Roll a Paper',
       meta_btn: 'Meta-Hype This Site',
       xray_btn: '🖊️ Reviewer #2 Red Pen',
@@ -122,7 +122,7 @@
       arxiv_title: '📡 8-Track arXiv Sub-BBI Leaderboard',
       emoji_title: '🚧 Top README Emojis & Real "Coming Soon" TODOs',
       pop_roll: 'Roll Joke',
-      footer_tagline: '100% real open-source code · more niche field clichés coming soon',
+      footer_tagline: '100% real open-source code · more niche field clichés coming soon™',
       pr_link: 'Submit a PR with Your Field Clichés',
       expand_presets: 'Show All 24 Presets ▾',
       collapse_presets: 'Collapse ▴',
@@ -222,7 +222,7 @@
     try {
       const bust = Date.now();
       const [tplRes, statRes] = await Promise.all([
-        fetch(`./data/templates.json?v=3.2`, { cache: 'no-store' }),
+        fetch(`./data/templates.json?v=3.3`, { cache: 'no-store' }),
         fetch(`./data/live_stats.json?t=${bust}`, { cache: 'no-store' }),
       ]);
       TEMPLATES = await tplRes.json();
@@ -276,8 +276,8 @@
     state.fields.can_do = isEn ? p.can_do_en : p.can_do;
     state.fields.cant_do = isEn ? p.cant_do_en : p.cant_do;
     state.fields.module = isEn ? p.module_en : p.module;
-    state.fields.metric_from = p.metric_from;
-    state.fields.metric_to = p.metric_to;
+    state.fields.metric_from = isEn && p.metric_from_en ? p.metric_from_en : p.metric_from;
+    state.fields.metric_to = isEn && p.metric_to_en ? p.metric_to_en : p.metric_to;
     state.fields.surprise_obj = isEn ? p.surprise_obj_en : p.surprise_obj;
     $('#easter-inspector').classList.add('hidden');
     closePopover();
@@ -555,20 +555,22 @@
     const isSelf = isSelfPromoActive();
 
     if (isSelf) {
+      const h = (LIVE_STATS && LIVE_STATS.headline) || { hf_papers_sampled: 100, readmes_sampled: 54, arxiv_sampled: 280 };
+      const totalN = (h.hf_papers_sampled || 100) + (h.readmes_sampled || 54) + (h.arxiv_sampled || 280);
       $('#receipt-rows').innerHTML = isEn
         ? `
-          <div class="receipt-row"><span>Feature Accuracy</span><strong>100.0%</strong></div>
-          <div class="receipt-row"><span>Real Open-Source Code</span><strong>100% (Zero Vaporware)</strong></div>
-          <div class="receipt-row"><span>Group-Chat Click Rate</span><strong>🔥 Off the Charts</strong></div>
-          <div class="receipt-row"><span>QR Code Scannable</span><strong>✅ Verified</strong></div>`
+          <div class="receipt-row"><span>Actual Code Ratio</span><strong>100% (Zero Vaporware)</strong></div>
+          <div class="receipt-row"><span>BBI Empirical Backing</span><strong>${totalN} Live Public Samples</strong></div>
+          <div class="receipt-row"><span>Meta-Irony Level</span><strong class="warn">99.9% (Built an Index!)</strong></div>
+          <div class="receipt-row"><span>Lab Slacking Hazard</span><strong>🔥 Hide From PI</strong></div>`
         : `
-          <div class="receipt-row"><span>功能介绍真实度</span><strong>100.0%（零虚标）</strong></div>
-          <div class="receipt-row"><span>仓库真实代码含量</span><strong>100%（非空壳）</strong></div>
-          <div class="receipt-row"><span>学术群点开玩耍率</span><strong>🔥 极高</strong></div>
-          <div class="receipt-row"><span>海报自带扫码入口</span><strong>✅ 已内嵌二维码</strong></div>`;
+          <div class="receipt-row"><span>仓库真代码含量</span><strong>100%（真不止动图）</strong></div>
+          <div class="receipt-row"><span>BBI 实测样本量</span><strong>${totalN} 篇公开 API 实测</strong></div>
+          <div class="receipt-row"><span>屠龙变恶龙指数</span><strong class="warn">99.9%（反手造了大盘）</strong></div>
+          <div class="receipt-row"><span>实验室摸鱼危害</span><strong>🔥 建议防导师查岗</strong></div>`;
       $('#receipt-verdict').textContent = isEn
-        ? 'Verdict: Accurate, witty, ready to paste directly into Slack, X & RedNote!'
-        : '诊断：既保留原梗笑点，又把网站真亮点讲得清清楚楚，直接可发各学术群！';
+        ? 'Verdict: Weaponized paper-hype satire backed by 100% real code. Reviewer #2 reluctantly concedes a Strong Accept.'
+        : '诊断：用论文八股文套娃宣发论文八股生成器，连 Reviewer #2 都气笑着给了 8 分，直接贴群开炸！';
       return;
     }
 
@@ -578,17 +580,17 @@
     const pyRatio = oss === 'honest' ? '100% (真能跑通)' : oss === 'quantum' ? '14% (仅 eval 壳子)' : '0.0% (仅 teaser.gif)';
     const pyRatioEn = oss === 'honest' ? '100% (Runnable!)' : oss === 'quantum' ? '14% (Eval stub)' : '0.0% (teaser.gif only)';
 
-    let verdictZh = '诊断：标准顶会八股，群发 38 个学术群毫无违和感。';
+    let verdictZh = '诊断：标准顶会八股，群发 38 个学术群毫无破绽。';
     let verdictEn = 'Verdict: Textbook top-conf thread. Ready to drop in 38 group chats.';
     if (oss === 'honest' && lv === 1) {
-      verdictZh = '诊断：老实人科研菩萨！建议把含饼量调到顶会标准别吃亏。';
-      verdictEn = 'Verdict: Rare honest researcher! Bump Hype to Lv.2 so people notice.';
+      verdictZh = '诊断：科研界濒危老实人！建议把含饼量拉到顶会标准，别吃闷亏。';
+      verdictEn = 'Verdict: Endangered honest researcher! Bump Hype to Lv.2 so people notice.';
     } else if (oss === 'vaporware' || lv === 3) {
-      verdictZh = '诊断：含饼量突破天际，建议今晚直接拿着 README 去融天使轮！';
+      verdictZh = '诊断：含饼量已突破安全阈值，建议今晚直接拿着 README 去融天使轮！';
       verdictEn = 'Verdict: Peak vaporware—pitch this README straight to VCs tonight!';
     } else if (lv === 4 || state.platform === 'emoji') {
       const pk = getActiveEmojiPack();
-      verdictZh = `诊断：当前激活【${pk ? pk.label_zh : '暗号派'}】，圈外人看不懂，圈内人秒破防。`;
+      verdictZh = `诊断：当前暗号【${pk ? pk.label_zh : '暗号派'}】，圈外人一脸懵逼，圈内人三秒破防。`;
       verdictEn = `Verdict: Active cipher [${pk ? pk.label_en : 'Cipher'}]. Outsiders puzzled; insiders crying.`;
     }
 
@@ -647,108 +649,117 @@
     const T = (str) => (mode === 'html' ? escapeHtml(str) : str);
 
     const rawName = (state.fields.name || 'BigBenchGen').trim();
-    const rawCan = (state.fields.can_do || (isEn ? 'pull 15 all-nighters to finish a paper' : '熬三个月大夜把顶会论文肝完')).trim();
-    const rawCant = (state.fields.cant_do || (isEn ? 'ship platform-native hype across X, group chats & RedNote in 30s' : '在 30 秒内体面写完微信群、小红书、朋友圈和 X 的不同话术宣发稿')).trim();
-    const rawMod = (state.fields.module || (isEn ? 'Inline Cloze Roller & Reviewer #2 Red-Pen Stamp' : '卡片内点词槽摇梗 + Reviewer #2 红笔盖章引擎')).trim();
-    const rawFrom = (state.fields.metric_from || (isEn ? '2 hours' : '写稿 2 小时')).trim();
-    const rawTo = (state.fields.metric_to || (isEn ? '15 seconds' : '15 秒出图')).trim();
+    const rawCan = (state.fields.can_do || (isEn ? 'pull 15 all-nighters to finish a top-conf paper' : '熬三个月大夜把顶会论文肝完')).trim();
+    const rawCant = (state.fields.cant_do || (isEn ? 'write platform-native hype for X, group chats & RedNote in 30 seconds' : '在 30 秒内切出微信群、X、小红书和朋友圈四套画风的宣发稿')).trim();
+    const rawMod = (state.fields.module || (isEn ? 'Reviewer #2 Red-Pen Stamp & Reality Decoder' : 'Reviewer #2 红笔盖章与人话破译引擎')).trim();
+    const rawFrom = (state.fields.metric_from || (isEn ? '2 hours' : '2 小时')).trim();
+    const rawTo = (state.fields.metric_to || (isEn ? '15 seconds' : '15 秒')).trim();
 
     const footerUrlLines = isEn
       ? '🌐 Live App: https://insomniaaac.github.io/BigBenchGen/\n💻 GitHub: https://github.com/insomniaaac/BigBenchGen'
       : '🌐 在线体验：https://insomniaaac.github.io/BigBenchGen/\n💻 GitHub 开源仓库：https://github.com/insomniaaac/BigBenchGen';
 
     if (!isEn) {
-      // 1. WeChat Academic Group — polite, real, high-converting!
+      // 1. 微信学术群 — 拿论文宣发八股文自己套娃宣发自己，笑点密集且 100% 真功能
       if (state.platform === 'wechat') {
+        const opener = lv === 1
+          ? `${T('各位老师、同学好，借贵群宝地分享一个我们摸鱼肝出来的开源科研整活网页 ')}${S('name', rawName)}${T(' 🤖')}`
+          : lv === 3
+            ? `${T('各位老师、同学、行业前辈好！借贵群宝地隆重发布我们刚刚 100% 真开源的科研宣发基础设施 ')}${S('name', rawName)}${T(' 🤖🔥')}`
+            : `${T('各位老师、同学好，借贵群宝地宣传一下我们刚开源的科研整活兼救急小工具 ')}${S('name', rawName)}${T(' 🤖')}`;
         const blocks = [
           {
-            text: `${T('各位老师、同学好，借贵群宝地分享一个我们刚开源的科研整活兼实用小工具 ')}${S('name', rawName)}${T(' 🤖')}`,
-            xray: '这次真不是发来骗 Star 的空壳仓库，点开链接三秒就能上手玩。',
+            text: opener,
+            xray: 'Reviewer #2 皱眉：嘴上说是摸鱼小工具，作者半夜三点还在狂刷 GitHub Star 通知的心虚藏都藏不住。',
           },
           {
-            text: `${T('过去一年，大家可能都被同一个问题折磨过：为什么科研人已经能')}${S('can_do', rawCan)}${T('，却还不能')}${S('cant_do', rawCant)}${T('？')}`,
-            xray: '真痛点：发论文比写论文累，不同平台还得切微信群、X、小红书、朋友圈四套画风。',
+            text: `${T('过去一年，大家大概率都被同一个魔幻现实折磨过：为什么科研人已经能')}${S('can_do', rawCan)}${T('，却还不能')}${S('cant_do', rawCant)}${T('？')}`,
+            xray: '人间真实：论文肝了三个月，群发话术憋了一整晚，发完还生怕被隔壁组截图发小红书挂城墙。',
           },
           {
-            text: T('为此，我们用「大 Bench 时代万能公式」自己套了个娃，把科研宣发和学术通胀做成了开源在线网页：'),
-            xray: '用魔法打败魔法：拿论文宣发八股文本身来宣发论文宣发生成器。',
+            text: T('我们发现瓶颈依旧逃不过老三样——梗库不够野、学术通胀没量化、黑话没人翻人话。干脆用「大 Bench 时代万能公式」自己套了个娃：'),
+            xray: '科研界最高境界：先吐槽全行业爱套娃，再反手自己套一层更狠的娃。',
           },
           {
-            text: T(`📦 语料够全：覆盖具身/VLA、大模型/Agent、世界模型、AI Infra、AI4Science、安全、全双工语音等 8 大赛道、24 套奇葩顶会预设与 8 大流派纯 Emoji 暗号（🤖📦📊🔄🚀🙏 懂？）。`),
-            xray: '每套预设从 Dataset 到 Loop 都是按领域量身写梗，不串台。',
+            text: T('📦 8 赛道 × 24 套全篇贯通的离谱顶会 + 8 套纯 Emoji 暗号：塞进了具身/VLA、大模型/Agent、世界模型、AI Infra、AI4Science、安全越狱、全双工语音、万物皆可 Bench。每篇从 Dataset 到 Loop 严丝合缝（含帮导师拿外卖、DDL 前极限压 8 页、Rebuttal 怒掰 3 分、哄湿实验师弟合成……），外加 8 套学术摩斯密码（🤖📦📊🔄🚀🙏 懂？）。'),
+            xray: '作者显然是被 24 种不同的炼丹事故分别毒打过，不然绝写不出这么具体的 PTSD。',
           },
           {
-            text: T(`📊 大盘够真：内置「BBI 大 Bench 指数」（今日实测 ${h.bbi_score} / 100），基于 ${totalN} 篇公开 HF 热门论文、GitHub README 与 arXiv 八大赛道数据，量化造榜率（${h.bench_ratio}%）、README 挂 Coming Soon 画饼率（${h.coming_soon_ratio}%）与冒号起名率（${h.colon_ratio}%），网页端支持一键直连 HF 实时刷新。`),
-            xray: '为了吐槽学术界爱造新指标，我们自己先反手造了个 BBI 指数。',
+            text: T(`📊 既然学术界最爱造新指标，我们反手造了个实时「BBI 大 Bench 指数」：基于 ${totalN} 篇公开 HF 热文、GitHub README 和八大赛道 arXiv 实测，今日造榜率 ${h.bench_ratio}%、README 挂 Coming Soon 画饼率 ${h.coming_soon_ratio}%、冒号起名率 ${h.colon_ratio}%，大盘飙到 ${h.bbi_score} / 100，打开网页就能浏览器直连 HF 一键重算。`),
+            xray: '屠龙少年终成恶龙：为了吐槽人人爱造 Bench，自己反手先造了个 BBI 大盘指数。',
           },
           {
-            text: `${T('🔄 交互够好玩：支持在 𝕏 / 微信群 / 小红书 / 朋友圈高仿卡片里直接点【高亮词槽】改字或单点摇梗，一键开启 ')}${S('module', rawMod)}${T(' 把每句黑话翻译回实验室大实话，还能直出带扫码二维码的 2x 高清梗图（真要发论文也能粘摘要一键生成 AI 改写咒语）。')}`,
-            xray: '彩蛋提醒：点一下预览卡片底部的 💻 GitHub 按钮还能当场验货！',
+            text: `${T('🔄 戳高仿卡片里的【高亮词槽】就能当场改字或单点摇梗，一键开启 ')}${S('module', rawMod)}${T('，右上角直接给你盖拒稿红章、逐行把八股翻译回实验室大实话！随手点一下顶会卡片底部的 💻 GitHub 按钮还能当场验货是不是空壳，完事儿直出带可扫二维码的 2x 高清梗图（真发正经论文也能贴摘要一键出 AI 改写咒语）。')}`,
+            xray: '点一下任意顶会卡片底下那个 💻 GitHub 按钮，就能欣赏 90% 论文仓库的真实灵魂：README + 一张 48MB 动图。',
           },
           {
-            text: `${T('🚀 实测撰稿效率从 ')}${S('metric_from', rawFrom)}${T(' 压缩到 ')}${S('metric_to', rawTo)}${T('。网页和全套前端 + 语料脚本已 100% 真开源（真有代码，绝不 Coming Soon），欢迎大家点进去摇一篇顶会玩，也欢迎提 PR 补充你所在领域的黑话！觉得好玩的话恳请顺手点个 GitHub Star，感谢群主和各位老师同学🙏')}`,
-            xray: '点进 GitHub 仓库真的有 index.html、app.js 和 mine_corpus.py，良心开源！',
+            text: `${T('🚀 实测憋稿耗时从 ')}${S('metric_from', rawFrom)}${T(' 压缩到 ')}${S('metric_to', rawTo)}${T('。这次绝不量子开源——全套前端、语料和爬虫脚本已 100% 真开源（点进仓库真的不止一张 teaser.gif），欢迎进去摇一篇属于你们组的顶会，也欢迎提 PR 塞进你方向的祖传黑话！好玩的话求顺手点个 GitHub Star，感谢群主和各位老师同学🙏（顺手发个拼手气精神红包🧧）')}`,
+            xray: '经 Reviewer #2 突击查岗：仓库里居然真塞了 index.html、app.js 和爬虫脚本，没靠 teaser.gif 糊弄，勉强给 8 分。',
           },
         ];
-        return { isEmojiOnly: false, isSelfPromo: true, blocks, footerLinks: footerUrlLines, footerXray: '直接点击就能打开网页或给仓库点 Star！' };
+        return { isEmojiOnly: false, isSelfPromo: true, blocks, footerLinks: footerUrlLines, footerXray: '作者把网页链接和 GitHub 贴脸放这儿了，就差把「求 Star」刻你脑门上了。' };
       }
 
-      // 2. X / Twitter Native Chinese Thread (NO "借贵群"!)
+      // 2. X / Twitter — 毒舌干脆的中文推文串
       if (state.platform === 'x') {
         const blocks = [
           {
             text: lv === 3
-              ? `${T('🚀 受不了大 Bench 时代的论文八股文了，干脆开源了一个科研宣发万能公式生成器 ')}${S('name', rawName)}${T('！🧵👇')}`
-              : `${T('开源一个小玩具 ')}${S('name', rawName)}${T(' 🤖：把「大 Bench 时代论文宣发万能公式」做成了在线交互网页 🧵👇')}`,
-            xray: 'X 原生开场：直奔主题 + 🧵👇，绝不在推特上尴尬地喊「借贵群」。',
+              ? `${T('🚨 忍无可忍，把每天刷屏的「大 Bench 时代论文宣发公式」做成开源网页了——发布 ')}${S('name', rawName)}${T(' 🤖 🧵👇')}`
+              : lv === 1
+                ? `${T('摸鱼开源了个科研整活小网页 ')}${S('name', rawName)}${T(' 🤖：用魔法打败每天刷屏的 🤖📦📊🔄🚀🙏 论文八股 🧵👇')}`
+                : `${T('受不了每天刷到一模一样的 🤖📦📊🔄🚀🙏 论文八股，干脆用魔法打败魔法，开源了个科研宣发整活网页 ')}${S('name', rawName)}${T(' 🧵👇')}`,
+            xray: '作者在 X 上假装云淡风轻开源小玩具，后台每隔三分钟 F5 狂刷一次 GitHub Star 数。',
           },
           {
-            text: `${T('每天刷 X 和学术群都能刷到一模一样的 🤖📦📊🔄🚀🙏 宣发模板。为什么大家已经能')}${S('can_do', rawCan)}${T('，却还要花两小时手搓')}${S('cant_do', rawCant)}${T('？')}`,
-            xray: '精准戳中所有刚挂完 arXiv 正在憋推文的一作博士生。',
+            text: `${T('科研人最大的魔幻现实：已经能')}${S('can_do', rawCan)}${T('，却死活不能')}${S('cant_do', rawCant)}${T('——真憋起来比写 Rebuttal 还折磨。')}`,
+            xray: '凌晨四点刚拿到 arXiv 号、正在对着空白推文框发呆的一作博士生此刻已经默默流泪。',
           },
           {
-            text: T(`📦 8 大赛道 × 24 套有梗顶会预设 × 8 大流派纯 Emoji 暗号：具身/VLA、Agent、世界模型、AI Infra、AI4Science、安全、全双工语音全覆盖，直接点卡片里的【高亮词槽】改字或单点摇梗。`),
-            xray: '不是死板填表单，所见即所得直接点句子换梗。',
+            text: T('📦 8 赛道 × 24 套全篇贯通的离谱顶会 + 8 套纯 Emoji 学术暗号：帮导师拿外卖、截稿前压 8 页、怒掰 Reviewer #2 审稿分、哄湿实验师弟合成全塞进去了。戳卡片里的【高亮词槽】当场改字换梗，一页切完 X / 微信群 / 小红书 / 朋友圈四种画风。'),
+            xray: '写不出真创新不要紧，戳两下词槽就能把隔壁组的痛点无缝嫁接成自己的大饼。',
           },
           {
-            text: T(`📊 内置实时「BBI（Big Bench Index，大 Bench 指数）」：基于 ${totalN} 篇 HF 热门论文、GitHub README 与 arXiv 八大赛道实测，今日 BBI = ${h.bbi_score}（含 Bench 率 ${h.bench_ratio}% · Coming Soon 画饼率 ${h.coming_soon_ratio}%），浏览器一键直连 HF 重算。`),
-            xray: '有真实公开 API 数据撑腰的学术通胀观测站。',
+            text: T(`📊 反手造了个实时「BBI 大 Bench 指数」：抓了 ${totalN} 篇公开 HF 热文、GitHub README 和 8 赛道 arXiv 算学术通胀——今日造榜率 ${h.bench_ratio}%、README 挂 Coming Soon 画饼率 ${h.coming_soon_ratio}%，大盘直接飙到 ${h.bbi_score} / 100，网页端一键直连 HF 实时刷新。`),
+            xray: '学术通胀实锤：拿真 API 抓了 434 篇样本，证明不是你太菜，是整个圈子都在通货膨胀。',
           },
           {
-            text: `${T('🔄 一键开启 ')}${S('module', rawMod)}${T('，把黑话实时翻译成实验室大实话，支持 𝕏 / 微信群 / 小红书 / 朋友圈原生不同话术切换 + 导出带二维码的 2x 高清梗图（真发论文也可粘摘要一键生成 AI 改写 Prompt）。')}`,
-            xray: '从写稿 2 小时卷到 15 秒出图，半真半假真能救急。',
+            text: `${T('🔄 一键开启 ')}${S('module', rawMod)}${T('，右上角直接盖拒稿红章、把每句黑话翻译成实验室大实话（记得点一下任意顶会卡片底部的 💻 GitHub 按钮验货）。还能直出带二维码的 2x 高清梗图，真发正经论文也能贴摘要一键出 AI 改写 Prompt。')}`,
+            xray: '表面上是在讽刺八股文，暗地里已经帮你把明天群发 38 个群的草稿和 AI 咒语全备好了。',
           },
           {
-            text: T('网页零后端、100% 真开源（绝不权重近期 release），欢迎来玩、欢迎提 PR 往词库里塞你所在方向的专属黑话！喜欢的话求个转推和 GitHub Star ⭐️🙏'),
-            xray: '真开源不画饼，欢迎去仓库贡献你所在方向的烂梗 JSON。',
+            text: `${T('🚀 憋稿从 ')}${S('metric_from', rawFrom)}${T(' 卷到 ')}${S('metric_to', rawTo)}${T('。纯静态零后端、100% 真开源（绝不权重近期 release）。欢迎来摇一篇顶会玩，也欢迎提 PR 塞进你方向的烂梗——觉得损的话求个 RT + GitHub Star ⭐️🙏')}`,
+            xray: '嘴上说欢迎提 PR 扩充词库，真实目的其实是白嫖全网博士生的血泪吐槽。',
           },
         ];
-        return { isEmojiOnly: false, isSelfPromo: true, blocks, footerLinks: footerUrlLines, footerXray: '在线网页免登录直接玩，代码全在 GitHub。' };
+        return { isEmojiOnly: false, isSelfPromo: true, blocks, footerLinks: footerUrlLines, footerXray: '居然既不要注册也不弹付费墙——在 2026 年的互联网属于濒危保护物种。' };
       }
 
-      // 3. Xiaohongshu RedNote Authentic Blogger Tone
+      // 3. 小红书 — 原生科研搭子爆款种草吐槽体
       if (state.platform === 'xhs') {
-        const xhsTitle = `受不了了😂 把大 Bench 时代的万能公式做成开源网页了！`;
+        const xhsTitle = lv === 3
+          ? `笑死😂 我把大 Bench 时代的论文八股做成开源网页了！`
+          : `救命😂 谁把大 Bench 时代的万能公式做成在线网页了！！`;
         const blocks = [
           {
-            text: `${T('救命谁懂啊！！上次发那串 🤖📦📊🔄🚀🙏 暗号好多科研搭子秒懂，干脆一鼓作气把整个「大 Bench 时代论文宣发公式」肝成了免费在线网页 ')}${S('name', rawName)}${T(' 😭')}`,
-            xray: '完美承接小红书原梗热帖，无缝引流不硬广！',
+            text: `${T('科研搭子们谁懂啊！！每天刷学术群都能刷到一模一样的 🤖📦📊🔄🚀🙏，明明咱们已经能')}${S('can_do', rawCan)}${T('，却偏偏不能')}${S('cant_do', rawCant)}${T('😭 干脆一鼓作气肝了个免费开源网页 ')}${S('name', rawName)}${T('！')}`,
+            xray: '看到那串 🤖📦📊🔄🚀🙏 评论区破防人数太多，作者连夜加班蹭上了自己这波热度。',
           },
           {
-            text: T(`✨ 亮点 1｜不是枯燥表单，点正文【高亮词槽】直接换梗/改字！塞进了具身、Agent、世界模型、AI Infra、AI4Science、安全等 8 大赛道、24 套奇葩顶会和 8 套流派纯 Emoji 暗号！`),
-            xray: '点「摇一篇顶会」能连摇 24 篇不重样。',
+            text: T('🎲 连摇 24 篇顶会根本停不下来：具身、Agent、世界模型、AI Infra、AI4Science、安全、全双工语音全覆盖，帮导师拿外卖、截稿前压 8 页、Rebuttal 怒掰 3 分全是笑到拍桌的真实写照！戳正文【高亮词槽】直接改字换梗，还藏了 8 套纯 Emoji 暗号，圈内人三秒秒懂。'),
+            xray: '实验室摸鱼新神器：导师路过时屏幕看着全是顶会论文，其实你已经连摇了 18 个段子。',
           },
           {
-            text: T(`✨ 亮点 2｜一键开启「🖊️ Reviewer #2 红笔批注」！右上角直接盖拒稿红章，把每句高大上黑话翻译回大实话，还能直出带二维码的高清梗图发实验室群！`),
-            xray: '发群里绝对全组笑喷，顺便点一下预览底部的 GitHub 链接有隐藏彩蛋。',
+            text: `${T('🖊️ 最损的功能必须是 ')}${S('module', rawMod)}${T('——一点直接右上角盖拒稿红章，把每句高大上黑话逐行翻译回实验室大实话！别忘了点一下顶会卡片底部的 💻 GitHub 按钮验货（谁点谁笑死），还能一键导出带二维码的 2x 高清梗图发实验室群！')}`,
+            xray: '转发实验室群之前记得先屏蔽导师，不然下周一组会 PPT 得你第一个上台讲。',
           },
           {
-            text: T(`✨ 亮点 3｜内置实时「📈 BBI 大 Bench 指数」大盘！直连 HuggingFace + GitHub README + arXiv 实测 ${totalN} 篇论文，今日造榜率 ${h.bench_ratio}%、挂 Coming Soon 画饼率 ${h.coming_soon_ratio}%，今天 BBI 直接飙到 ${h.bbi_score}🔥`),
-            xray: '用实打实的统计数据给「大 Bench 时代」盖章。',
+            text: T(`📈 还顺手搓了个实时「BBI 大 Bench 指数」大盘：扫了 ${totalN} 篇 HF 热文、GitHub README 和 arXiv，今天造榜率 ${h.bench_ratio}%、README 挂 Coming Soon 画饼率 ${h.coming_soon_ratio}%，大盘直接飙到 ${h.bbi_score}🔥 打开网页还能一键直连 HF 实时刷新。`),
+            xray: 'Reviewer #2 认证：终于有人把学术画饼做成了 K 线大盘，建议下次直接开通做空接口。',
           },
           {
-            text: T('✨ 真要发论文也能用：切换礼貌克制档 + 粘入自己的论文摘要就能生成专属 AI 改写咒语！网页和代码全开源，GitHub 搜 BigBenchGen 或点下方链接直接玩，求各位科研搭子点个 Star ⭐️ 祝刷到的宝子今年顶会全 Accept 🍀'),
-            xray: '小红书评论区标配祝福玄学，互动率直接拉满。',
+            text: `${T('🫶 真要发论文也能救急：切「卑微博士」档、贴上自己的摘要直接拿专属 AI 改写咒语，憋稿从 ')}${S('metric_from', rawFrom)}${T(' 省到 ')}${S('metric_to', rawTo)}${T('！免登录、100% 真开源（仓库里绝不止一张 teaser.gif），GitHub 搜 BigBenchGen 或点下面链接直接玩，求搭子们赐个 Star ⭐️ 祝刷到的宝子今年顶会全 Accept 🍀')}`,
+            xray: '结尾放「祝全 Accept 🍀」属于小红书科研区防滑倒玄学，不加这一句算法都不给推流。',
           },
         ];
         return {
@@ -758,59 +769,71 @@
           xhsTags: '#大bench时代 #科研日常 #读博日常 #人工智能 #论文开源 #GitHub宝藏项目 #BigBenchGen',
           blocks,
           footerLinks: footerUrlLines,
-          footerXray: '网页零部署打开即玩，代码 100% 开源。',
+          footerXray: '点进去要是看到 Coming Soon 欢迎顺着网线去提 Issue 骂作者。',
         };
       }
 
-      // 4. WeChat Moments Short & Punchy
+      // 4. 微信朋友圈 — 凌晨三点损且克制的短体
       const blocks = [
         {
-          text: `${T('摸鱼肝了个科研宣发小工具 ')}${S('name', rawName)}${T(' 🤖，把每天在群里刷屏的「大 Bench 时代万能公式」做成了在线开源网页。')}`,
-          xray: '朋友圈就要短、轻快、不刷屏，三段之内讲清最好玩的点。',
+          text: `${T('半夜摸鱼干了件缺德又实用的事：把天天在群里刷屏的「大 Bench 时代论文宣发万能公式」做成了开源网页 ')}${S('name', rawName)}${T(' 🤖，以后憋宣发直接从 ')}${S('metric_from', rawFrom)}${T(' 卷到 ')}${S('metric_to', rawTo)}${T('。')}`,
+          xray: '嘴上说「半夜摸鱼顺手肝的」，Git 提交记录里明明通宵连肝了三个晚上。',
         },
         {
-          text: T(`里面塞了 8 个赛道、24 套离谱顶会预设、8 大流派 Emoji 暗号，还有实时统计今日 HF/arXiv 造榜率（${h.bench_ratio}%）和画饼率（${h.coming_soon_ratio}%）的「BBI 大 Bench 指数」（今日 ${h.bbi_score}），点一下还能开启 Reviewer #2 红笔人话翻译和导出高清梗图。`),
-          xray: '每句话都是真功能，朋友一看就手痒想点链接试一下。',
+          text: `${T(`里面塞了 8 大赛道、24 套全篇贯通的离谱顶会和 8 套纯 Emoji 暗号，戳词槽就能换梗；还反手造了个实时「BBI 大 Bench 指数」（扫了 ${totalN} 篇 HF / GitHub / arXiv，今天造榜率 ${h.bench_ratio}%、画饼率 ${h.coming_soon_ratio}%，大盘 ${h.bbi_score}）。最欠揍的是 `)}${S('module', rawMod)}${T(' 和可点开验货的假 GitHub 按钮，直接出带二维码的高清梗图。')}`,
+          xray: '朋友圈精准地图炮：顺手把同门、导师、隔壁组卷王全部扫射一遍，一个都别想跑。',
         },
         {
-          text: T('真开源没画饼，链接在下面，欢迎来摇一篇属于你实验室的顶会，顺手赏个 GitHub Star 哈哈 🙏'),
-          xray: '自然不端着，朋友圈转化率最高。',
+          text: T('这次真开源不画饼（仓库里真的不止一张 teaser.gif），链接放下面了，欢迎来摇一篇属于你们实验室的顶会，顺手赏个 Star 哈哈 🙏'),
+          xray: '结尾那个「哈哈 🙏」背后，是一双死死盯着 GitHub Star 通知铃铛的熬夜熊猫眼。',
         },
       ];
-      return { isEmojiOnly: false, isSelfPromo: true, blocks, footerLinks: footerUrlLines, footerXray: '点开即玩，无需登录。' };
+      return { isEmojiOnly: false, isSelfPromo: true, blocks, footerLinks: footerUrlLines, footerXray: '发完这条朋友圈的未来两小时内，作者会反复打开微信看谁点了赞。' };
     }
 
-    // === ENGLISH SELF-PROMO ===
+    // === ENGLISH SELF-PROMO (Platform-native too!) ===
+    const openerEn = state.platform === 'wechat'
+      ? `${T('Hi everyone in the group! Sharing a chaotic little open-source tool we just shipped: ')}${S('name', rawName)}${T(' 🤖')}`
+      : state.platform === 'moments'
+        ? `${T('Built something mildly unhinged at 3 AM ☕️ — turned the daily AI paper-hype template into an open-source web app: ')}${S('name', rawName)}${T(' 🤖')}`
+        : lv === 3
+          ? `${T('🚨 Enough is enough. We turned the exact same AI paper-hype template flooding your feed every morning into an open-source generator: ')}${S('name', rawName)}${T(' 🤖 🧵👇')}`
+          : `${T('Got tired of reading the exact same 🤖📦📊🔄🚀🙏 paper hype every morning—so we fought fire with fire and open-sourced ')}${S('name', rawName)}${T(' 🧵👇')}`;
+
     const blocksEn = [
       {
-        text: `${T('🚀 We got tired of reading the exact same AI paper hype template every morning—so we open-sourced ')}${S('name', rawName)}${T(': the interactive Big-Bench Era Formula Generator! 🧵👇')}`,
-        xray: 'Fighting formulaic paper hype with an actual open-source hype generator.',
+        text: openerEn,
+        xray: 'Author acts casual about "a tiny side project" while hitting F5 on the GitHub Star counter every 90 seconds.',
       },
       {
-        text: T(`📦 8 research tracks (Embodied/VLA, Agent/RL, World Models, AI Infra, AI4Science, Safety, Full-Duplex Speech, Everything-Bench), 24 coherent top-conf presets, and 8 academic Emoji Cipher schools (🤖📦📊🔄🚀🙏).`),
-        xray: 'Click any highlighted slot directly inside the card to edit or roll a fresh cliché.',
+        text: `${T('The cruel irony of modern AI research: we can ')}${S('can_do', rawCan)}${T(', yet still fail to ')}${S('cant_do', rawCant)}${T(' without suffering worse than rebuttal week.')}`,
+        xray: 'Every first-year PhD who just got their arXiv ID at 4 AM is silently weeping.',
       },
       {
-        text: T(`📊 Live "Big Bench Index (BBI)" Observatory: today's BBI hits ${h.bbi_score}/100 across ${totalN} real HF Daily Papers, GitHub READMEs & 8 arXiv tracks (${h.bench_ratio}% mention Bench · ${h.coming_soon_ratio}% READMEs hang "Coming Soon"). Browser-direct live HF sync included!`),
-        xray: 'To satirize benchmark inflation, we naturally invented a brand-new index.',
+        text: T('📦 8 tracks × 24 unhinged-yet-coherent top-conf presets + 8 Emoji Cipher schools (🤖📦📊🔄🚀🙏): Embodied/VLA, Agent/RL, 4D World Models, CUDA Infra, AI4Science, Jailbreak Safety, Full-Duplex Speech & MetaBench. Click any [highlighted slot] right inside the mock card to edit or roll a fresh cliché.'),
+        xray: 'Clearly authored by someone personally traumatized by all 24 distinct lab disasters.',
       },
       {
-        text: `${T('🔄 Toggle ')}${S('module', rawMod)}${T(' to slam a Reviewer #2 stamp & decode every line into lab reality, switch native platform tones (X / Group Chat / RedNote / Moments), and export 2x HD posters with a scannable QR code!')}`,
-        xray: 'Pro tip: click the 💻 GitHub footer link inside any mock card for a surprise.',
+        text: T(`📊 To mock benchmark inflation, we naturally invented an index—the live "Big Bench Index (BBI)": ${h.bbi_score}/100 today across ${totalN} real HF Daily Papers, GitHub READMEs & 8 arXiv tracks (${h.bench_ratio}% mention Bench · ${h.coming_soon_ratio}% READMEs hang "Coming Soon"). Browser-direct live HF recalculation built in.`),
+        xray: 'You either die roasting new benchmarks or live long enough to ship your own composite index.',
       },
       {
-        text: T('100% real open-source static app (zero vaporware, actual code live right now). Try rolling a paper & PR your field\'s worst clichés—a GitHub Star would make our day ⭐️🙏'),
-        xray: 'Rare repo where the code is actually already uploaded.',
+        text: `${T('🔄 Hit ')}${S('module', rawMod)}${T(' to slam a red rejection stamp & translate every hype line back into lab reality (bonus: click 💻 GitHub on any mock paper card to inspect if the repo is just teaser.gif). Exports 2x HD posters with a scannable QR code—and packs an AI rewrite prompt if you have a real paper.')}`,
+        xray: 'Pretends to be satire while quietly prepping your actual 38-group-chat launch draft.',
+      },
+      {
+        text: `${T('🚀 Cuts launch drafting from ')}${S('metric_from', rawFrom)}${T(' down to ')}${S('metric_to', rawTo)}${T('. 100% real open-source static code (actual JS & scraper scripts live right now, zero Coming Soon™). Roll a paper, PR your field\'s worst clichés, and drop a Star ⭐️🙏')}`,
+        xray: 'Reviewer #2 audited the repo: actual code exists, zero vaporware. Reluctant Score: 8.',
       },
     ];
     return {
       isEmojiOnly: false,
       isSelfPromo: true,
-      xhsTitle: `🚀 Introducing BigBenchGen: Live BBI (${h.bbi_score}) + 24 Coherent Paper Hype Presets`,
-      xhsTags: '#BigBenchEra #AIResearch #OpenSource #BigBenchGen',
+      xhsTitle: `😂 We turned the Big-Bench Era paper-hype template into an open-source app (Live BBI: ${h.bbi_score})`,
+      xhsTags: '#BigBenchEra #AIResearch #OpenSource #PhDLife #BigBenchGen',
       blocks: blocksEn,
       footerLinks: footerUrlLines,
-      footerXray: 'Live web app & full source code right below.',
+      footerXray: 'No login, no paywall, no waitlist—basically an endangered species on the 2026 web.',
     };
   }
 
@@ -913,7 +936,7 @@
         return { isEmojiOnly: false, blocks, footerLinks: footerPlain, footerXray: xr.links.zh };
       }
 
-      // === PLATFORM B: 𝕏 推文 (纯正 X Thread 话术，绝不说“借贵群”！) ===
+      // === PLATFORM B: 𝕏 推文 ===
       if (state.platform === 'x') {
         const blocks = [
           {
@@ -922,7 +945,7 @@
               : lv === 3
                 ? `${T('🚨 重磅开源｜今天和 ')}${S('org', rawOrg)}${T(' 正式发布 ')}${S('name', rawName)}${T(` —— 彻底终结「换个场景就寄」魔咒！🧵👇 ${t.icon}🔥`)}`
                 : `${T('🚀 开源新工作｜我们联合 ')}${S('org', rawOrg)}${T(' 发布了 ')}${S('name', rawName)}${T(` ${t.icon} 🧵👇`)}`,
-            xray: 'X/Twitter 原生推文起手：直入主题 + 🧵👇 线程钩子，抢前两行折叠区点击率。',
+            xray: '起手先甩一串 🧵👇，哪怕后面其实只有四条推文，气势上也得装作要发表诺奖级长文。',
           },
           {
             text: `${T(`做 ${t.label_zh} 的同行肯定都破防过：为什么现有 ${t.model_type_zh} 已经能`)}${S('can_do', rawCan)}${T('，却死活不能')}${S('cant_do', rawCant)}${T('？')}`,
@@ -947,7 +970,7 @@
         return { isEmojiOnly: false, blocks, footerLinks: footerPlain, footerXray: xr.links.zh };
       }
 
-      // === PLATFORM C: 📕 小红书 (科研搭子破防种草体！) ===
+      // === PLATFORM C: 📕 小红书 ===
       if (state.platform === 'xhs') {
         const titlePlain = lv === 1
           ? `科研人自荐｜和同门肝出来的 ${rawName} 终于挂上 arXiv 啦`
@@ -957,7 +980,7 @@
 
         const blocks = [
           {
-            text: `${T('救命谁懂啊！！做实验这一年真的天天破大防：明明现有模型已经能')}${S('can_do', rawCan)}${T('，结果一到')}${S('cant_do', rawCant)}${T('直接原地去世💀')}`,
+            text: `${T('救命谁懂啊！！做实验这一年真的天天破大防：明明现有模型已经能')}${S('can_do', rawCan)}${T('，一让它')}${S('cant_do', rawCant)}${T('直接原地去世💀')}`,
             xray: xr.problem.zh,
           },
           {
@@ -968,7 +991,7 @@
           { text: T(benchZh.replace('📊 ', '✨ 造新榜｜')), xray: xr.bench.zh },
           { text: T(loopZh.replace('🔄 ', '✨ 搞闭环｜')), xray: xr.loop.zh },
           {
-            text: `${T(`🔥 结果出来全组尖叫：${realZh}直接从 `)}${S('metric_from', rawFrom)}${T(' 飙到 ')}${S('metric_to', rawTo)}${T('！最离谱的是随手换成')}${S('surprise_obj', rawSurprise)}${T('居然一把过！！')}`,
+            text: `${T(`🔥 结果出来全组尖叫：${realZh}直接从 `)}${S('metric_from', rawFrom)}${T(' 飙到 ')}${S('metric_to', rawTo)}${T('！最离谱的是随手换成')}${S('surprise_obj', rawSurprise)}${T('，靠着')}${S('module', rawMod)}${T('居然一把过！！')}`,
             xray: xr.results.zh,
           },
           {
@@ -980,18 +1003,18 @@
         return { isEmojiOnly: false, xhsTitle: titlePlain, xhsTags: tags, blocks, footerLinks: footerPlain, footerXray: xr.links.zh };
       }
 
-      // === PLATFORM D: ⭕ 朋友圈 (凌晨三点克制凡尔赛短体！) ===
+      // === PLATFORM D: ⭕ 朋友圈 ===
       const blocks = [
         {
           text: `${T('赶在 DDL 前终于把 ')}${S('name', rawName)}${T(' 收尾挂上 arXiv 了，感谢 ')}${S('org', rawOrg)}${T(' 各位老师和同门几个月的并肩熬夜 ☕️')}`,
-          xray: '朋友圈凡尔赛起手式：绝不能发 600 字长公告，一定要显得云淡风轻。',
+          xray: '凌晨 3:42 发朋友圈配一杯 ☕️，既要显得云淡风轻毫不费力，又要确保导师天亮第一眼就能刷到。',
         },
         {
-          text: `${T('最初只是想解决「能')}${S('can_do', rawCan)}${T('，却老是不能')}${S('cant_do', rawCant)}${T(`」这个小痛点，顺手把 Dataset、Bench 和闭环串起来之后，没想到在${simZh}直接 SOTA 了，${realZh}从 `)}${S('metric_from', rawFrom)}${T(' 推到 ')}${S('metric_to', rawTo)}${T('，连顺手拿')}${S('surprise_obj', rawSurprise)}${T('试了一把也一次过了 😂')}`,
+          text: `${T('最初只是想解决「能')}${S('can_do', rawCan)}${T('，却老是不能')}${S('cant_do', rawCant)}${T(`」这个小痛点，顺手把 Dataset、Bench 和闭环串起来之后，没想到在${simZh}直接 SOTA 了，${realZh}从 `)}${S('metric_from', rawFrom)}${T(' 推到 ')}${S('metric_to', rawTo)}${T('，连临时换上')}${S('surprise_obj', rawSurprise)}${T('实测都一把过了 😂')}`,
           xray: xr.results.zh,
         },
         {
-          text: T(`算是一点微小的工作，靠新加的【${rawMod}】往前挪了一小步。${oss.zh}`),
+          text: `${T('算是一点微小的工作，靠新加的')}${S('module', rawMod)}${T(`往前挪了一小步。${oss.zh}`)}`,
           xray: oss.xray_zh,
         },
       ];
@@ -1006,13 +1029,19 @@
     const realEn = triEn ? triEn.real : t.real_metric_en;
 
     const openerEn = state.platform === 'wechat'
-      ? `${T('Hi everyone in the group! Sharing our latest work from ')}${S('org', rawOrg)}${T(': ')}${S('name', rawName)}${T(` ${t.icon} 🙏`)}`
+      ? `${T('Hi everyone in the group! Sharing our latest work with ')}${S('org', rawOrg)}${T(': ')}${S('name', rawName)}${T(` ${t.icon} 🙏`)}`
       : state.platform === 'moments'
-        ? `${T('Finally wrapped up ')}${S('name', rawName)}${T(' with ')}${S('org', rawOrg)}${T(' right before deadline ☕️')}`
+        ? `${T('Finally wrapped up ')}${S('name', rawName)}${T(' with ')}${S('org', rawOrg)}${T(' right before DDL ☕️')}`
         : `${T('🚨 Excited to release ')}${S('name', rawName)}${T(' with ')}${S('org', rawOrg)}${T(` — solving what existing ${t.model_type_en} still struggle with! 🧵👇 ${t.icon}`)}`;
 
+    const introXrayEn = state.platform === 'x'
+      ? 'Starts with 🧵👇 to project Nobel-prize thread energy even when the actual delta is 2 lines of PyTorch.'
+      : state.platform === 'moments'
+        ? 'Posted at 3:42 AM with a ☕️ emoji—maximally casual yet timed so the PI sees it first thing over breakfast.'
+        : xr.intro.en;
+
     const blocksEn = [
-      { text: openerEn, xray: xr.intro.en },
+      { text: openerEn, xray: introXrayEn },
       {
         text: `${T(`Why can existing ${t.model_type_en} already `)}${S('can_do', rawCan)}${T(', yet still fail to ')}${S('cant_do', rawCant)}${T('?')}`,
         xray: xr.problem.en,
@@ -1074,10 +1103,11 @@
 
   function renderFooterLinksHtml(data) {
     if (data.isSelfPromo) {
+      const isEn = state.lang === 'en';
       return `
         <div class="meta-direct-links">
-          <span>🌐 在线体验：<a href="https://insomniaaac.github.io/BigBenchGen/" target="_blank" rel="noopener">https://insomniaaac.github.io/BigBenchGen/</a></span>
-          <span>💻 GitHub 开源仓库：<a href="https://github.com/insomniaaac/BigBenchGen" target="_blank" rel="noopener">https://github.com/insomniaaac/BigBenchGen</a></span>
+          <span>🌐 ${isEn ? 'Live App:' : '在线体验：'}<a href="https://insomniaaac.github.io/BigBenchGen/" target="_blank" rel="noopener">https://insomniaaac.github.io/BigBenchGen/</a></span>
+          <span>💻 ${isEn ? 'GitHub Repo:' : 'GitHub 开源仓库：'}<a href="https://github.com/insomniaaac/BigBenchGen" target="_blank" rel="noopener">https://github.com/insomniaaac/BigBenchGen</a></span>
         </div>`;
     }
     return `
@@ -1139,8 +1169,9 @@
       const blocksHtml = data.blocks
         .map((b) => `<div class="mock-block"><div>${b.text.replace(/\n/g, '<br>')}</div>${renderXrayHtml(b.xray)}</div>`)
         .join('');
+      const isEn = state.lang === 'en';
       const displayName = data.isSelfPromo ? 'BigBenchGen Official' : t.defaults.display_name;
-      const handle = data.isSelfPromo ? '@BigBenchGen · 刚刚' : `${t.defaults.handle} · 4m`;
+      const handle = data.isSelfPromo ? (isEn ? '@BigBenchGen · just now' : '@BigBenchGen · 刚刚') : `${t.defaults.handle} · 4m`;
       stage.innerHTML = `
         <article class="mock-x">
           ${getStampHtml()}
@@ -1167,19 +1198,20 @@
       const blocksHtml = data.blocks
         .map((b) => `<div class="mock-block"><div>${b.text.replace(/\n/g, '<br>')}</div>${renderXrayHtml(b.xray)}</div>`)
         .join('');
+      const isEn = state.lang === 'en';
       const groupTitle = data.isSelfPromo
-        ? '顶会论文交流与科研摸鱼大群 (498)'
-        : state.lang === 'en'
+        ? (isEn ? 'Top-Conf Paper Exchange & Slacking (498)' : '顶会论文交流与科研摸鱼大群 (498)')
+        : isEn
           ? 'AI & Big-Bench Paper Exchange (498)'
           : `前沿${t.label_zh.split('/')[0].trim()}与大Bench交流群 (498)`;
       const r1 = data.isSelfPromo
-        ? '🎓 群友 A：哈哈哈哈点进去摇了十遍根本停不下来，已给 GitHub 点 Star ⭐️'
-        : state.lang === 'en'
+        ? (isEn ? '🎓 Peer A: Rolled 12 fake papers during lab meeting and forgot to mute mic, starred ⭐️' : '🎓 群友 A：哈哈哈哈组会摸鱼连摇了十二篇根本停不下来，已给 GitHub 点 Star ⭐️')
+        : isEn
           ? '🎓 Peer A: Congrats! Starred ⭐️ When are weights dropping?'
           : '🎓 群友 A：太强了老师！已点 Star ⭐️ 请问权重什么时候放？';
       const r2 = data.isSelfPromo
-        ? '🧑‍💻 群友 B：救命，点卡片底下的 GitHub 链接还真弹出「仅含 teaser.gif」，太损了🤣'
-        : state.lang === 'en'
+        ? (isEn ? '🧑‍💻 Peer B: Clicked 💻 GitHub on a mock card and it actually exposed teaser.gif only—brutal 🤣' : '🧑‍💻 群友 B：救命，点顶会卡片底下的 💻 GitHub 还真弹出「仅含 teaser.gif」，太损了🤣')
+        : isEn
           ? '🧑‍💻 First Author: Cleaning up the repo right now, coming very soon™! 🙏'
           : '🧑‍💻 一作博士生：感谢支持！正在日夜整理代码，近期 release！🙏';
 
@@ -1190,7 +1222,7 @@
           <div class="mock-wechat-body">
             <div class="mock-wechat-avatar">${data.isSelfPromo ? '🤖' : t.icon}</div>
             <div style="flex:1;min-width:0;">
-              <div class="mock-wechat-sender">${escapeHtml(data.isSelfPromo ? 'BigBenchGen 作者' : `${org} · 一作`)}</div>
+              <div class="mock-wechat-sender">${escapeHtml(data.isSelfPromo ? (isEn ? 'BigBenchGen Author' : 'BigBenchGen 作者') : (isEn ? `${org} · First Author` : `${org} · 一作`))}</div>
               <div class="mock-wechat-bubble">
                 ${blocksHtml}
                 <div style="margin-top:10px;color:#60a5fa;">${renderFooterLinksHtml(data)}</div>
@@ -1215,7 +1247,7 @@
         <article class="mock-xhs">
           ${getStampHtml()}
           <div class="mock-xhs-cover">
-            <span class="mock-xhs-pill">${data.isSelfPromo ? '🤖 BigBenchGen · 开源宝藏' : `${t.icon} ${escapeHtml(name)} · 大 Bench 时代速通`}</span>
+            <span class="mock-xhs-pill">${data.isSelfPromo ? (state.lang === 'en' ? '🤖 BigBenchGen · Open Source' : '🤖 BigBenchGen · 开源宝藏') : (state.lang === 'en' ? `${t.icon} ${escapeHtml(name)} · Big-Bench Speedrun` : `${t.icon} ${escapeHtml(name)} · 大 Bench 时代速通`)}</span>
             <h3 class="mock-xhs-headline">${escapeHtml(data.xhsTitle)}</h3>
           </div>
           <div class="mock-xhs-body">
@@ -1233,17 +1265,18 @@
     }
 
     // WeChat Moments
+    const isEn = state.lang === 'en';
     const blocksHtml = data.blocks
       .map((b) => `<div class="mock-block"><div>${b.text.replace(/\n/g, '<br>')}</div>${renderXrayHtml(b.xray, true)}</div>`)
       .join('');
     const c1 = data.isSelfPromo
-      ? '<strong>同门小王</strong>：完蛋，刚刚拿这个生成了组会汇报文案，导师居然夸我总结得有格局😂'
-      : state.lang === 'en'
+      ? (isEn ? '<strong>Lab Mate</strong>: Tested this on my weekly slide summary and the PI praised my "grand vision" 😂' : '<strong>同门小王</strong>：完蛋，刚刚拿这个生成了组会汇报文案，导师居然夸我总结得有格局😂')
+      : isEn
         ? '<strong>Advisor</strong>: Good job. Present this + 3 new ablations Monday.'
         : '<strong>导师</strong>：不错，下周一组会展开讲讲，顺便把消融实验再补三组。';
     const c2 = data.isSelfPromo
-      ? '<strong>隔壁组卷王</strong>：已 Star！马上提 PR 把我们组天天踩的炼丹坑加进去🔥'
-      : state.lang === 'en'
+      ? (isEn ? '<strong>Rival Lab</strong>: Starred! Opening a PR with our lab\'s worst CUDA OOM trauma tonight 🔥' : '<strong>隔壁组卷王</strong>：已 Star！马上提 PR 把我们组天天踩的炼丹坑塞进去🔥')
+      : isEn
         ? '<strong>Lab Mate</strong>: Be honest, was the demo clip Take #47 at 4x speed?'
         : '<strong>同门小王</strong>：老实交代，主页那条一镜到底是不是拍到第 47 次才没掉地上🐶';
 
@@ -1253,12 +1286,12 @@
         <div class="moments-row">
           <div class="moments-avatar">${data.isSelfPromo ? '🤖' : t.icon}</div>
           <div class="moments-main">
-            <div class="moments-name">${escapeHtml(data.isSelfPromo ? 'BigBenchGen 作者' : `${org} · ${name}`)}</div>
+            <div class="moments-name">${escapeHtml(data.isSelfPromo ? (isEn ? 'BigBenchGen Author' : 'BigBenchGen 作者') : `${org} · ${name}`)}</div>
             <div class="moments-content">${blocksHtml}</div>
             <div class="moments-linkcard">
               <div class="moments-link-icon">${data.isSelfPromo ? '🤖' : '📄'}</div>
               <div style="min-width:0;">
-                <strong>${escapeHtml(data.isSelfPromo ? 'BigBenchGen — 大 Bench 时代的万能公式 & BBI 实时指数' : `${name}: Towards General ${state.lang === 'en' ? t.vision_en : t.vision_zh}`)}</strong>
+                <strong>${escapeHtml(data.isSelfPromo ? (isEn ? 'BigBenchGen — Big-Bench Era Master Formula & Live BBI' : 'BigBenchGen — 大 Bench 时代的万能公式 & BBI 实时指数') : `${name}: Towards General ${isEn ? t.vision_en : t.vision_zh}`)}</strong>
                 <div style="font-size:12px;color:#0047ff;">${renderFooterLinksHtml(data)}</div>
               </div>
             </div>
@@ -1512,7 +1545,9 @@
         const tLines = wrapCanvasText(mctx, data.xhsTitle, headerSafeW).slice(0, 2);
         const headerH = 66 + tLines.length * 29;
         cardOps.push({ type: 'headerFill', x: cardX, y: cardY, w: cardW, h: headerH, fill: '#ff2442' });
-        const pillTxt = data.isSelfPromo ? '🤖 BigBenchGen · 开源宝藏' : `${t.icon} ${name} · 大 Bench 时代速通`;
+      const pillTxt = data.isSelfPromo
+        ? (isEn ? '🤖 BigBenchGen · Open Source' : '🤖 BigBenchGen · 开源宝藏')
+        : (isEn ? `${t.icon} ${name} · Big-Bench Speedrun` : `${t.icon} ${name} · 大 Bench 时代速通`);
         mctx.font = `900 12px ${fontSans}`;
         const pw = mctx.measureText(pillTxt).width + 20;
         cardOps.push({ type: 'box', x: contentX, y: cardY + 18, w: pw, h: 24, r: 12, fill: '#ffe600', stroke: '#0d0f14' });
@@ -1523,7 +1558,7 @@
         cy = cardY + headerH + 20;
       } else if (state.platform === 'wechat') {
         const gTitle = data.isSelfPromo
-          ? '‹ 顶会论文交流与科研摸鱼大群 (498)'
+          ? (isEn ? '‹ Top-Conf Paper Exchange & Slacking (498)' : '‹ 顶会论文交流与科研摸鱼大群 (498)')
           : isEn
             ? '‹ AI & Big-Bench Paper Exchange (498)'
             : `‹ 前沿${t.label_zh.split('/')[0].trim()}与大Bench交流群 (498)`;
@@ -1531,7 +1566,7 @@
         cardOps.push({ type: 'left', text: gTitle, x: cardX + 22, y: cardY + 32, font: `700 16px ${fontSans}`, color: '#e5e5e5' });
         cardOps.push({ type: 'box', x: contentX, y: cardY + 68, w: 38, h: 38, r: 6, fill: '#07c160', stroke: null });
         cardOps.push({ type: 'centerAt', text: data.isSelfPromo ? '🤖' : t.icon, x: contentX + 19, y: cardY + 94, font: `400 20px ${fontSans}`, color: '#fff' });
-        cardOps.push({ type: 'left', text: data.isSelfPromo ? 'BigBenchGen 作者' : `${org} · 一作博士生`, x: contentX + 50, y: cardY + 92, font: `600 14px ${fontSans}`, color: '#9ca3af' });
+        cardOps.push({ type: 'left', text: data.isSelfPromo ? (isEn ? 'BigBenchGen Author' : 'BigBenchGen 作者') : (isEn ? `${org} · First Author` : `${org} · 一作博士生`), x: contentX + 50, y: cardY + 92, font: `600 14px ${fontSans}`, color: '#9ca3af' });
         cy = cardY + 122;
       } else {
         const avColor = state.platform === 'x' ? '#1d9bf0' : '#0047ff';
@@ -1540,9 +1575,9 @@
 
         const hTitle = state.platform === 'x'
           ? (data.isSelfPromo ? 'BigBenchGen Official ✓' : `${t.defaults.display_name} ✓`)
-          : (data.isSelfPromo ? 'BigBenchGen 作者' : `${org} · ${name}`);
+          : (data.isSelfPromo ? (isEn ? 'BigBenchGen Author' : 'BigBenchGen 作者') : `${org} · ${name}`);
         const hSub = state.platform === 'x'
-          ? (data.isSelfPromo ? '@BigBenchGen · 刚刚' : `${t.defaults.handle} · 4m`)
+          ? (data.isSelfPromo ? (isEn ? '@BigBenchGen · just now' : '@BigBenchGen · 刚刚') : `${t.defaults.handle} · 4m`)
           : (isEn ? 'Lab Desk · 03:42 AM' : '某高校实验室工位 · 凌晨 03:42');
         cardOps.push({ type: 'left', text: hTitle, x: contentX + 58, y: cy + 13, font: `800 17px ${fontSans}`, color: state.platform === 'moments' ? '#3b5998' : textMain });
         cardOps.push({ type: 'left', text: hSub, x: contentX + 58, y: cy + 34, font: `500 13.5px ${fontSans}`, color: textMuted });
@@ -1607,7 +1642,9 @@
         const rFont = `500 13px ${fontSans}`;
         mctx.font = rFont;
         const replies = data.isSelfPromo
-          ? ['🎓 群友 A：哈哈哈哈点进去摇了十遍根本停不下来，已点 Star ⭐️', '🧑‍💻 群友 B：点卡片底下的 GitHub 链接还真弹出仅含 teaser.gif，太损了🤣']
+          ? (isEn
+              ? ['🎓 Peer A: Rolled 12 fake papers during lab meeting and forgot to mute mic, starred ⭐️', '🧑‍💻 Peer B: Clicked 💻 GitHub on a mock card and it actually exposed teaser.gif only—brutal 🤣']
+              : ['🎓 群友 A：哈哈哈哈组会摸鱼连摇了十二篇根本停不下来，已点 Star ⭐️', '🧑‍💻 群友 B：点顶会卡片底下的 💻 GitHub 还真弹出仅含 teaser.gif，太损了🤣'])
           : [isEn ? '🎓 Peer A: Starred ⭐️ When are weights dropping?' : '🎓 群友 A：太强了老师！已点 Star ⭐️ 请问权重什么时候放？', isEn ? '🧑‍💻 First Author: Cleaning up the repo, coming soon™! 🙏' : '🧑‍💻 一作博士生：感谢支持！正在日夜整理代码，近期 release！🙏'];
         for (const rep of replies) {
           const rLines = wrapCanvasText(mctx, rep, contentW - 24);
@@ -1635,10 +1672,10 @@
         mctx.font = cFont;
         const likesTxt = isEn ? '♡ Advisor, Reviewer #2, Lab Mate, GPU #7' : '♡ 导师, Reviewer #2, 隔壁组卷王, 同门小王, 实验室 A100';
         const cm1 = data.isSelfPromo
-          ? '同门小王：拿这个生成了组会汇报文案，导师居然夸我总结得有格局😂'
+          ? (isEn ? 'Lab Mate: Tested this on my weekly slide summary and the PI praised my "grand vision" 😂' : '同门小王：拿这个生成了组会汇报文案，导师居然夸我总结得有格局😂')
           : (isEn ? 'Advisor: Good job. Present this + 3 new ablations Monday.' : '导师：不错，下周一组会展开讲讲，顺便把消融实验再补三组。');
         const cm2 = data.isSelfPromo
-          ? '隔壁组卷王：已 Star！马上提 PR 把我们组炼丹坑加进去🔥'
+          ? (isEn ? 'Rival Lab: Starred! Opening a PR with our lab\'s worst CUDA OOM trauma tonight 🔥' : '隔壁组卷王：已 Star！马上提 PR 把我们组炼丹坑塞进去🔥')
           : (isEn ? 'Lab Mate: Was the demo clip Take #47 at 4x speed? 🐶' : '同门小王：主页那条视频是不是拍到第 47 次才没掉地上🐶');
         const l1 = wrapCanvasText(mctx, cm1, contentW - 24);
         const l2 = wrapCanvasText(mctx, cm2, contentW - 24);
@@ -1921,7 +1958,7 @@ ${abs || fallback}`;
     $('#btn-meta-self').addEventListener('click', () => {
       const idx = TEMPLATES.randomPresets.findIndex((p) => p.isSelfPromo);
       if (idx >= 0) applyPreset(idx, false);
-      showToast(state.lang === 'en' ? '🤡 Loaded accurate BigBenchGen launch copy!' : '🤡 已装填真实高效的本网站宣发稿（切换微信群 / X / 小红书 / 朋友圈各有专属话术！）');
+      showToast(state.lang === 'en' ? '🤡 Meta-mode active: hyping BigBenchGen with its own formula! Switch platforms above!' : '🤡 已启动套娃模式：用大 Bench 公式反手宣发 BigBenchGen（点上方切换四大平台！）');
     });
 
     $('#btn-toggle-presets').addEventListener('click', () => {
